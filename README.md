@@ -1,4 +1,5 @@
 # Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion
+Research record: [Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://supermatics.io/research/eliashberg-uniqueness).
 
 The companion article by Davis Rens (SuperMatics Inc.) proves that the attractive multiband Eliashberg spin functional has a unique thermodynamic minimizing state up to a common phase. It treats equal pairing and mass-renormalization kernels at zero Coulomb pseudopotential. The multiband theorem applies to mirror-symmetric finite frequency windows under density-weighted reciprocity, the stated positive-lag kernel hypotheses, and band connectivity. On the infinite chain it also requires positive-lag summability and the article's admissible weighted configuration space.
 
