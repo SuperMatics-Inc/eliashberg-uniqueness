@@ -62,8 +62,8 @@ Under the author's direction and review, AI agents generated proofs, certificate
 
 ## How to cite
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24326101.svg)](https://doi.org/10.5281/zenodo.24326101)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24326099.svg)](https://doi.org/10.5281/zenodo.24326099)
 
-For citation, see the associated Zenodo record: [Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://doi.org/10.5281/zenodo.24326101).
+For citation, see the associated Zenodo records: [Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://doi.org/10.5281/zenodo.24326099); [Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://doi.org/10.5281/zenodo.24326101).
 
 See [CITATION.cff](CITATION.cff) for citation metadata.
