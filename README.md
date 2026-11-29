@@ -59,3 +59,11 @@ The companion article, [Zenodo preprint 10.5281/zenodo.24326099](https://doi.org
 ## AI use
 
 Under the author's direction and review, AI agents generated proofs, certificates, code and Lean files. They also drafted and edited the manuscript. Davis Rens is the sole author; no language model is an author.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24326101.svg)](https://doi.org/10.5281/zenodo.24326101)
+
+For citation, see the associated Zenodo record: [Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://doi.org/10.5281/zenodo.24326101).
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
