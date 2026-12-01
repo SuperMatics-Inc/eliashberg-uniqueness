@@ -1,4 +1,71 @@
 \section{Non-atomic Fermi-surface proof}\label{fs:sec:compact}
+\subsection{Fermi-surface definitions}\label{fs:sec:definitions}
+Let $(X,\Sigma,\mu)$ be a standard non-atomic probability space. Its measure incorporates the density of states. Reciprocity below is symmetry relative to this measure, not symmetry of an unsymmetrized coupling relative to another surface measure. A finite non-unit measure can be normalized by absorbing its total mass into the kernels.
+
+For each $k\in\N_0$, let $\lambda_k:X^2\to[0,\infty)$ be measurable and finite almost everywhere. Assume:
+\begin{enumerate}
+\item[(A1)] Reciprocity and lag order hold almost everywhere:
+\[
+ \lambda_k(x,y)=\lambda_k(y,x),\qquad
+ \lambda_k(x,y)\ge\lambda_{k+1}(x,y).
+\]
+\item[(A2)] For some finite $C$,
+\begin{equation}\label{fs:eq:rows}
+ \esssup_x\int_X\left(\lambda_0(x,y)+2\sum_{k\ge1}\lambda_k(x,y)\right)\dd\mu(y)\le C.
+\end{equation}
+\item[(A3)] Every angular integral operator with kernel $\lambda_k$ is compact on $L^2(\mu)$. A sufficient condition is $\lambda_0\in L^2(\mu\otimes\mu)$: by (A1), all the lag kernels are then Hilbert-Schmidt.
+\item[(A4)] With $h=\lambda_1$, all lag kernels have the same positive support, modulo product-null sets. This support is irreducible: for every measurable $E\subset X$ with $0<\mu(E)<1$,
+\begin{equation}\label{fs:eq:irreducible}
+ \int_{E\times(X\setminus E)}h(x,y)\dd\mu(x)\dd\mu(y)>0.
+\end{equation}
+\end{enumerate}
+There are countably many lag conditions, so one may choose a common product-conull set on which all of them hold. We do not claim that these assumptions are necessary.
+
+Put $V=X\times\N_0$, $\nu=\mu\otimes\text{counting}$ and $w(x,n)=2n+1$. On $\Omega=X\times\Z$ use the analogous measure $\nu_\Z$, let $\varepsilon_j=\operatorname{sgn}(2j+1)$, and set
+\begin{equation}
+ N(x,j)=\varepsilon_j e_z,\qquad
+ J((x,j),(y,l))=\lambda_{|j-l|}(x,y).
+\end{equation}
+The all-spin admissible space is
+\begin{equation}\label{fs:eq:admissible}
+\begin{split}
+\Ad=\biggl\{S:\Omega\to\mathbb S^2\text{ measurable}:\\
+\int_\Omega |2j+1|(1-\varepsilon_jS^z)\dd\nu_\Z<\infty\biggr\}.
+\end{split}
+\end{equation}
+All configurations are identified up to almost-everywhere equality. Define
+\begin{align}\label{fs:eq:H}
+ H(S)={}&\int_\Omega |2j+1|(1-\varepsilon_jS^z)\dd\nu_\Z\\
+ &+\frac12\int_{\Omega^2}J(a,b)
+       [\varepsilon_a\varepsilon_b-S(a)\cdot S(b)]\dd\nu_\Z^2.\notag
+\end{align}
+The integrand is normal-state-subtracted before integration. We do not subtract two undefined infinite interaction energies.
+
+For $v=(x,n)$, $u=(y,m)$ in $V$, write
+\begin{align}\label{fs:eq:DW}
+A(v,u)&=\lambda_{|n-m|}(x,y),\notag\\
+B(v,u)&=\lambda_{n+m+1}(x,y),\notag\\
+D&=A-B,\qquad W=A+B,\\
+R(v)&=\int_VD(v,u)\dd\nu(u),\notag\\
+L&=R/2,\qquad d=w+R.\notag
+\end{align}
+The actual angular diagonal is product-null. There is no atomic self-interaction correction to $W$; equal-frequency interactions at distinct angles remain present through $\lambda_0$.
+For real $y\in L^2(w\dd\nu)$, define
+\begin{align}\label{fs:eq:Q}
+ Q(y)&=\int_Vdy^2\dd\nu-\int_{V^2}W(v,u)y(v)y(u)\dd\nu^2,\\
+ r&=\sup_{y\ne0}\frac{\int_{V^2}W(v,u)y(v)y(u)\dd\nu^2}
+                           {\int_Vdy^2\dd\nu}.\notag
+\end{align}
+The same supremum is obtained on bounded functions supported on finitely many Matsubara layers, as proved below.
+
+For measurable $0\le\rho\le1$ with $\int_Vw\rho\dd\nu<\infty$, put $s=\sqrt\rho$, $c=\sqrt{1-\rho}$ and $g(\rho)=1-\sqrt{1-\rho}$. The density functional is
+\begin{align}\label{fs:eq:F}
+ F(\rho)={}&\int_Vwg(\rho)\dd\nu+\int_VL\rho\dd\nu\notag\\
+ &+\frac14\int_{V^2}D(v,u)(c(v)-c(u))^2\dd\nu^2\\
+ &-\frac12\int_{V^2}W(v,u)s(v)s(u)\dd\nu^2.\notag
+\end{align}
+
+\subsection{Row bounds and compactness}
 Tonelli's theorem and the exact lag partition yield, for almost every $(x,n)$,
 \begin{align}\label{fs:eq:exactrows}
  \int_VW((x,n),u)\dd\nu(u)
@@ -48,8 +115,8 @@ These are measurable by simple-function approximation followed by monotone conve
  \lambda_0+2\sum_{k\ge1}\lambda_k
  &\le\left(2b_{-1}+\frac{b_1}{6T^2}\right)q.\label{fs:eq:Cphonon}
 \end{align}
-The latter follows from $2\omega/[\omega^2+(2\pi Tk)^2]\le\omega/(2\pi^2T^2k^2)$ and $\sum_{k\ge1}k^{-2}=\pi^2/6$.
-Thus (A1)--(A3) hold with $C=Q_0(2b_{-1}+b_1/(6T^2))$. Every integrand in \eqref{fs:eq:phonon} is strictly positive on positive phonon frequency, so all lags have exactly the support of the nonzero measures $\sigma_{xy}$. Irreducibility of this support gives (A4).
+The estimate for positive lags follows from $2\omega/[\omega^2+(2\pi Tk)^2]\le\omega/(2\pi^2T^2k^2)$ and $\sum_{k\ge1}k^{-2}=\pi^2/6$.
+Thus (A1) to (A3) hold with $C=Q_0(2b_{-1}+b_1/(6T^2))$. Every integrand in \eqref{fs:eq:phonon} is strictly positive on positive phonon frequency, so all lags have exactly the support of the nonzero measures $\sigma_{xy}$. Irreducibility of this support gives (A4).
 
 Measurability of the measure family is essential; symmetry and domination alone do not imply it. For example, $\sigma_{xy}=a(x,y)\delta_1$ with nonmeasurable symmetric $a\in[1,2]$ is dominated by $2\delta_1$, yet produces nonmeasurable lag kernels. This is excluded by the first sentence of this subsection.
 
@@ -58,11 +125,12 @@ The class includes infinite-rank examples. On the unit circle with normalized me
  \sigma_{\theta\phi}=g\exp(\cos(\theta-\phi))\delta_{\omega_0},
  \qquad g,\omega_0>0.
 \end{equation}
-The bounded positive angular kernel is Hilbert--Schmidt and has nonzero Fourier coefficients at arbitrarily high angular mode. It therefore has infinite rank. All support cuts are positive. Small $g$ gives $C<1$ and hence the normal case; for the trial $y(x,n)=\one_{\{n=0\}}$, the exact row identity gives
+The bounded positive angular kernel is Hilbert-Schmidt and has nonzero Fourier coefficients at arbitrarily high angular mode. It therefore has infinite rank. All support cuts are positive. Small $g$ gives $C<1$ and hence the normal case; for the trial $y(x,n)=\one_{\{n=0\}}$, the exact row identity gives
 \begin{equation}
  Q(y)=1-\int_{X^2}\lambda_1\dd\mu^2,
 \end{equation}
 which is negative for sufficiently large $g$. Both alternatives of Theorem~\ref{fs:thm:main} thus occur in this mathematical EPC class.
+No measured material or actual DFPT dataset is certified by this example.
 
 \subsection{Measurable support and phase rigidity}\label{fs:sec:phase}
 A nonnegative kernel on a measure space is called irreducible here when every measurable cut with two positive-measure sides has positive crossing integral. This definition is modulo null sets and does not assert connectivity of individual angular points.

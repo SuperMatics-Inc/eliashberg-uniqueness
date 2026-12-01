@@ -4,3 +4,4 @@ __pycache__/
 lean/.lake/
 logs/*-replay.json
 reproduced/
+/_readable/

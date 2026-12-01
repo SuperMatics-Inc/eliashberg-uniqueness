@@ -1,0 +1,244 @@
+\documentclass[aps,prb,reprint,onecolumn,notitlepage,10pt,superscriptaddress,floatfix]{revtex4-2}
+\usepackage{graphicx,amsmath,amssymb,amsfonts,amsthm,mathtools,booktabs,array}
+\usepackage{hyperref}
+
+\hypersetup{pdftitle={Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion},pdfauthor={Davis Rens},bookmarksdepth=2}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Nc}{\mathcal N}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Wd}{\widetilde\omega}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Rh}{\mathcal R}
+\newcommand{\Ad}{\mathcal A}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\suppdoi}{\href{https://doi.org/10.5281/zenodo.24326101}{10.5281/zenodo.24326101}}
+\makeatletter
+\newenvironment{overviewpanel}[1]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{#1}\centering
+}{\end{minipage}\par\medskip}
+\makeatother
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+\title{Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion}
+\author{Davis Rens}
+\thanks{ORCID: \href{https://orcid.org/0000-0001-5839-5197}{0000-0001-5839-5197}.}
+\email{davisrens@gmail.com}
+% AFFILIATION: confirm with Davis at submission
+\affiliation{SuperMatics Inc., Berkeley, California, USA}
+\begin{abstract}
+At zero Coulomb pseudopotential, the attractive multiband and anisotropic Eliashberg spin models considered here have at most one thermodynamic superconducting state, up to a common phase. We prove this for identical pairing and mass-renormalization kernels under explicit attraction and connectivity hypotheses. The finite-band result covers mirror-symmetric frequency windows and, with positive-lag summability, the admissible infinite chain. A separate non-atomic Fermi-surface theorem assumes uniformly summable integrated rows, compact angular operators and measurable irreducibility. The even stability form selects the normal state or one superconducting phase orbit. Aligning and folding the spins makes the energy strictly convex in their squared transverse components. The continuum proof also gives weighted convergence of minimizing density sequences. An interval certificate orders two real stationary branches of a three-band model. The results do not classify arbitrary stationary solutions or extend to repulsive pairing.
+\end{abstract}
+\maketitle
+
+\section*{Overview}
+This paper asks whether an attractive Eliashberg spin model at zero Coulomb pseudopotential can have more than one thermodynamic minimum. A linearly unstable solution or a converged numerical candidate does not answer that global question: another state may have lower energy, and a solver does not certify uniqueness. We prove uniqueness of the global minimum, up to one common superconducting phase, under explicit kernel and connectivity assumptions. The stability ratio $r$ compares the largest quadratic pairing gain with its positive frequency cost.
+
+For a finite, mirror-symmetric frequency window, the normal state is the only minimum when $r\le1$; when $r>1$, all minima differ only by a common rotation of the phase. Among even planar profiles with angles in $[0,\pi/2]$, the normal state is always stationary and there is exactly one additional stationary profile when $r>1$. Figure~\ref{fig:folding} shows how attractive couplings align phases and how folding pairs the positive and negative frequencies. The resulting energy is strictly convex in squared transverse density, which rules out distinct minimizing amplitudes without assuming a real gap.
+For the folding schematic, $\phi$ and $\psi$ are mirror-pair polar angles, $\gamma=(\phi+\psi)/2$, $\delta=(\psi-\phi)/2$, and folding sets $\delta=0$ while using $\widehat\gamma=\min(\gamma,\pi-\gamma)$. Here $\rho\in[0,1]$ is squared transverse density and $g(\rho)=1-\sqrt{1-\rho}$ is the exact profile.
+
+
+\begin{overviewpanel}{figure}
+\includegraphics[width=0.76\textwidth]{figures/folding-schematic.pdf}
+\caption{Proof schematic, with no model data. (a) After phase alignment, the illustrative polar angles $\phi=30^\circ$ and $\psi=120^\circ$ are measured from the respective normal spin directions. The fold sends both angles to $\widehat\gamma=75^\circ$. (b) The exact profile $g(\rho)=1-\sqrt{1-\rho}$ and its endpoint chord on $0\le\rho\le1$ illustrate the strict convexity used in Eq.~\eqref{eq:F}. Source: the formula and folding identities in Appendix~\ref{sec:fold} and Appendix~\ref{sec:discrete-setting}; generated by \texttt{paper/figures/generate\_figures.py}.}
+\label{fig:folding}
+\end{overviewpanel}
+
+The theorem extends to an infinite frequency chain when the positive-lag couplings are summable. A separate result treats a non-atomic Fermi surface under measurable kernel, compactness and irreducibility hypotheses; it also controls minimizing density sequences in weighted $L^2$ and $L^1$. Table~\ref{tab:overview} states the conditions and status for each conclusion. The linear and thermodynamic instability sets agree under the additional diagonal-kernel condition in Corollary~\ref{cor:tc}; this does not establish a single transition temperature.
+
+For the three-band certificate, $\gamma_{++}$ labels the all-positive common-phase root and $\gamma_\pi$ the root with relative phase $\pi$. The plotted gap $\Delta\mathcal H$ is the spin energy at $\gamma_\pi$ minus that at $\gamma_{++}$. Figure~\ref{fig:branch-gap} shows its certified lower bounds for the hard-cutoff and frozen-exterior boundaries. The interval certificate compares these two specified stationary branches; it is computed from the stated model parameters, not measured, and neither classifies all stationary branches nor explains earlier reported branch orderings.
+
+The results are at fixed temperature. They do not establish solver convergence, classify all stationary states, or justify the Migdal-Eliashberg approximation at arbitrary coupling. Repulsive interband interactions and positive Coulomb pseudopotential are outside the model.
+\begin{overviewpanel}{figure}
+\includegraphics[width=0.76\textwidth]{figures/certified-branch-gap.pdf}
+\caption{Lower bounds on the dimensionless spin-energy difference in Eq.~\eqref{eq:branch-gap}. Bars and labels show the certified lower endpoints rounded down in units of $10^{-6}$. Parameters: $g=85$\,meV, $g_{11}/g=0.8$, $g_{22}/g=1.4$, $g_{33}/g=0.005$, $g_{12}/g=10^{-4}$, $g_{13}/g=g_{23}/g=0.003$, $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ in each band, $M=175$ (cutoff $1100$\,meV), $N_a=1$ and $\mu^*=0$. Sources: \texttt{certificates/branch-enclosures.json} and \texttt{data/model.json}. Calculated bounds, not measurements or material-specific predictions.}
+\label{fig:branch-gap}
+\end{overviewpanel}
+
+\begin{overviewpanel}{table}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}l>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Result & Conditions & Status & Where \\
+\midrule
+Finite window: the normal state alone minimizes for $r\le1$; otherwise there is one superconducting phase orbit. Among even planar profiles with angles in $[0,\pi/2]$, only the normal state and, for $r>1$, that superconducting profile are stationary. & $p\ge1$, $N_a>0$, $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, $r$ on $V_M$. (H1) to (H4): nonnegative, density-weighted reciprocal kernels; diagonal lags $k\ge1$ and off-diagonal lags $k\ge0$ are each non-increasing and either all positive or all zero for each pair. The active band graph is connected, with $\lambda_{11}\not\equiv0$ if $p=1$. & proved & Theorem~\ref{thm:window} \\
+The linear and thermodynamic instability sets coincide. A superconducting minimum has a common phase and no frequency sign changes, odd-frequency component or spin flips. & Same finite-window hypotheses. Linear equivalence also uses $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band. The conventional gap and free-energy statements use finite $\lambda_{aa}(0)$, $r>1$, and positive $Z$ for the comparison solutions. & proved & Corollaries~\ref{cor:tc}, \ref{cor:noTRSB} \\
+Full-spin second variation is nonnegative exactly when $r\le1$; otherwise a real even-frequency direction lowers the energy to second order. & Same finite-window hypotheses, with transverse perturbations $\xi_x\in\RR^2$, $|\xi_x|<1$. & proved & Proposition~\ref{prop:secvar} \\
+Infinite chain: the same minimum and first-quadrant even-planar stationary classification. & Same $p,N_a,T$ and (H1) to (H4); (H5) requires $\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for each pair. No exterior field; weighted admissible space $\Ac$. The ratio $r$ is taken over nonzero real vectors of finite support on $V$. & proved & Theorem~\ref{thm:infinite-proved} \\
+Fermi surface: the normal state alone minimizes for $r\le1$; otherwise there is one superconducting phase orbit. Minimizing density sequences converge in weighted $L^2$ and $L^1$. & Standard non-atomic probability space; $T>0$; measurable nonnegative, finite-a.e., reciprocal, lag-decreasing kernels. The integrated $\lambda_0+2\sum_{k\ge1}\lambda_k$ rows are uniformly bounded; every lag operator is compact. The common positive support modulo product-null sets has positive $\lambda_1$ integral across each cut with $0<\mu(E)<1$. Weighted admissible space $\Ad$; $r$ on real $L^2(w\dd\nu)$. & proved & Theorem~\ref{fs:thm:main} \\
+Three-band minima are normal or share one phase, excluding time-reversal breaking and a nontrivial real $(\pi,\pi)$ phase pattern. & Einstein phonon $\omega_E$, equal densities of states $N_F$, $g_{ab}=g_{ba}\ne0$; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$, $\varpi=\omega_E/(2\pi T)$. (H1) to (H4); hard cutoff or finite window with pinned normal exterior. & proved & Corollary~\ref{cor:aase} \\
+Agreement with the functional-integral free energy of Aase et al. is not established here. & At conventional positive-$Z$ solutions, the Bardeen-Stephen expression equals twice the spin energy; the functional-integral expression is not used. & open & Remark~\ref{rem:aasefree} \\
+One root per box, without spin flips. The all-positive root minimizes; the other is positive in band 1 and negative in bands 2 and 3. The gap exceeds $3.66704\times10^{-6}$ (frozen) and $3.67139\times10^{-6}$ (hard). & $g=85$\,meV; coupling ratios $(g_{11},g_{22},g_{33},g_{12},g_{13},g_{23})/g$ equal $(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ per band, $M=175$ (cutoff $1100$\,meV), $N_a=1$ (common $N_F$ absorbed into $\lambda$), $\mu^*=0$. Both boundaries. Boxes in $(-\pi/2,\pi/2)^{V_M}$, max-norm radius $\le8.8\times10^{-13}$. & certified & Proposition~\ref{prop:cert} \\
+\bottomrule
+\end{tabular}
+\caption{Results at a glance. The stationary profiles in the first two theorems are restricted to even planar configurations with polar angles in $[0,\pi/2]$. The certificate concerns two specified roots, not all stationary branches.}
+\label{tab:overview}
+\end{overviewpanel}
+
+\section{Introduction}\label{sec:intro}
+Multiband and anisotropic Eliashberg equations describe momentum-dependent gaps through coupled pairing and mass-renormalization equations~\cite{Eliashberg1960,Carbotte1990,Marsiglio2020,MG2013}. In practice the gap is obtained from the leading linear instability or by iterating the equations to convergence, and neither procedure tells us whether the state so obtained is the only thermodynamic one. Here we prove that, under explicit hypotheses on an attractive kernel, the Eliashberg spin functional~\cite{YuzbashyanAltshuler2022SpinChain,KAY2025I,KAY2025II,KAY2025III} has only one thermodynamic state up to its overall superconducting phase. We treat finitely many bands and, in a separate theorem, a genuinely non-atomic Fermi surface.
+
+Yuzbashyan and Altshuler established the classical-spin representation and the common-phase, sign and even-frequency structure of minimizing isotropic chains~\cite{YuzbashyanAltshuler2022SpinChain}. They expected uniqueness in general, although their argument leaves room for isolated degenerate minima. Scheurer's positive-kernel argument concerns the linearized angle-resolved problem near the transition~\cite{Scheurer2016}. The anisotropic calculations of Margine and Giustino~\cite{MG2013} and the EPW implementation~\cite{EPW2023} are the numerical setting in which the continuum problem arises in practice. The scalar case is treated in the companion paper on hidden convexity, arXiv:2611.21773, now under review at the \emph{Journal of Statistical Physics}~\cite{RensHiddenConvexity}; a related paper on spectral bounds is arXiv:2611.20496~\cite{RensSharpBounds}.
+
+In the finite-band theorem the competing configurations may carry arbitrary complex phases, odd-frequency components and spin flips. For the infinite chain we need positive-lag summability, but no finite first spectral moment. The non-atomic theorem needs, in addition, angular compactness and measurable irreducibility of the support, so it is a separate result rather than a statement about arbitrary measures.
+
+Both results rest on the same mechanism: ferromagnetic alignment lowers the energy, while frequency folding reduces it to a strictly convex function of transverse density. The equality conditions fix the longitudinal branch and leave one common phase. For finitely many bands, the infinite-frequency analysis uses coordinatewise compactness. On a non-atomic surface we instead use weak Hilbert-space closedness, compact angular operators and positive-measure variations; the proof also excludes weighted-density mass loss along minimizing sequences.
+
+For the zero-Coulomb models covered here, the even stability form therefore decides between the normal state and a single superconducting phase orbit. The statement is about global minimizers. It says nothing about the convergence of fixed-point iterations, does not exclude stationary branches of higher energy, and does not validate any particular mesh.
+
+\section{Prior work and scope}\label{sec:concurrent}
+Several closely related results appeared shortly before this manuscript. Siraj's MELean release~\cite{Siraj2026} appeared as version~1.0 on 13 November 2026 and version~1.0.2 on 14 November 2026. It proves, with a Lean~4 formalization, global uniqueness of the superconducting state of the single-band isotropic theory at vanishing Coulomb pseudopotential over three-dimensional spin configurations. Its multiband statements concern the linearized problem, and it lists the multiband single-crossing question as open.
+
+The white paper of Generalised Superintelligence~\cite{GSI2026} appeared on 16 November 2026. Its Theorem~3 states uniqueness of the positive solution and minimization up to sign in the real, even-frequency, positive-root sector without spin flips. Its Theorem~4 excludes nonzero complex, even-frequency solutions without spin flips wherever the normal-state linear-stability form is nonnegative, in particular at and above that form's instability temperature. It does not exclude complex solutions below that threshold. These nonlinear statements assume non-increasing kernels $\kappa_{T,ab}(k)\le m_{ab}/k^2$, with $m_{ab}=M_{ab}/(2\pi T)^2$ and finite $M_{ab}=\lambda_{ab}\langle\omega^2\rangle_{ab}$, together with the several-band coupling hypotheses of their Theorem~7. That theorem permits a different spectral shape for each pair. The paper also gives a sharp multiband linear ceiling.
+
+Kondratev~\cite{Kondratev2026} (19 September 2026) reports a proof of the spectral-moment bound conjectured by Kiessling, Altshuler and Yuzbashyan~\cite{KAY2025I,KAY2025II,KAY2025III}, specifically Conjecture~2 of Ref.~\onlinecite{KAY2025II}, for the linear-stability onset temperature. The preprint's scope statement inherits their assumption identifying linear onset with the thermodynamic transition; it does not prove that identification. The single-band convexity and folding arguments that we extend are in the companion paper, arXiv:2611.21773~\cite{RensHiddenConvexity}; Siraj's proof also uses a folding of the chain.
+
+The contribution here is a multiband nonlinear statement on the full finite- and infinite-window configuration spaces, including the superconducting regime where the normal state is unstable. The competing states may have complex band-dependent phases or odd-frequency components, and spin flips are allowed. Pair-dependent spectra and \textup{(H5)} summability suffice for the infinite tail; the $k^{-2}$ bound and finite pair moments above are not assumed. We also prove equality of finite-window linear and thermodynamic instability sets and give a certified branch comparison in the model of~\cite{Aase2023}.
+
+We do not claim priority over the overlapping results. GSI's continuum Fermi-surface statement is a linear spectral-moment ceiling. The non-atomic result here concerns nonlinear all-spin attainment and classification under (A1) to (A4), including measurable phase propagation. These comparisons concern the stated results, not the validity of the other proofs or an exhaustive account of priority.
+
+Attractive pairing is essential to the common-phase conclusion. Repulsive interband terms can favor $s_\pm$ order, and frustrated three-band repulsion can break time-reversal symmetry, as in Stanev and Te\v{s}anovi\'c~\cite{StanevTesanovic2010} and the certified example in GSI~\cite{GSI2026}. We treat neither that regime nor $\mu^*>0$. Our results concern the stated spin functionals; they do not derive a full-bandwidth microscopic free energy or establish the validity of the Migdal-Eliashberg approximation at arbitrary coupling~\cite{YuzbashyanAltshuler2022Breakdown}.
+
+\paragraph{Organisation.} Section~\ref{sec:setting} states the theorems. Sections~\ref{sec:mechanism} and~\ref{sec:cert-main} explain the proof and the branch comparison. Appendices~\ref{sec:identities}, \ref{sec:infinite-proof} and~\ref{fs:sec:compact} give definitions and proofs; Appendix~\ref{sec:aase} gives the certificate and its full table.
+
+\section{Setting and main results}\label{sec:setting}
+
+\subsection{Finitely many bands}
+Bands are counted by $p$ and weighted by their densities of states $N_a$. At $T>0$, the window $X_M$ retains $M$ positive Matsubara frequencies per band and their negative mirrors; $V_M$ denotes the positive half. The boundary field $\tau$ vanishes for a hard cutoff and represents the normal spins outside the window for a frozen exterior. The theorem allows any nonnegative mirror-symmetric $\tau$ under the kernel hypotheses in Appendix~\ref{sec:discrete-setting}.
+
+Each site carries a unit spin. In the normal state $\Nc$ the spins point along the longitudinal axis, with opposite signs on opposite frequencies. Equation~\eqref{eq:H} defines the energy $\Hc_{M,\tau}$ relative to $\Nc$. In $S[\gamma]$, each mirror pair has the same real transverse component $\sin\gamma_v$ and opposite longitudinal components $\pm\cos\gamma_v$. The rotation $R_z(\chi)$ applies a common phase $\chi$, and Eq.~\eqref{eq:Q} defines the stability ratio $r$.
+
+\begin{theorem}[Window]\label{thm:window}
+Assume \textup{(H1)} to \textup{(H4)}, $T>0$, $M\ge1$ and $\tau\ge0$ mirror symmetric, and let $r$ be defined on $V_M$.
+\begin{enumerate}
+\item[(a)] If $r\le1$, the normal state $\Nc$ is the unique global minimizer of $\Hc_{M,\tau}$ on $(\mathbb S^2)^{X_M}$, and $\Hc_{M,\tau}(S)>0$ for every $S\ne\Nc$.
+\item[(b)] If $r>1$, there is $\gamma^*\in(0,\pi/2)^{V_M}$ such that the global minimizers of $\Hc_{M,\tau}$ are exactly the configurations $R_z(\chi)S[\gamma^*]$, $\chi\in\RR$, and $\Hc_{M,\tau}(S[\gamma^*])<0$. Every other configuration has strictly larger energy.
+\item[(c)] An even planar configuration $S[\gamma]$ with $\gamma\in[0,\pi/2]^{V_M}$ is stationary if and only if $\gamma=0$, or $r>1$ and $\gamma=\gamma^*$.
+\end{enumerate}
+\end{theorem}
+
+Proof in Appendix~\ref{sec:identities}.
+
+Corollary~\ref{cor:tc} links $r>1$ with the usual linearized instability under an additional diagonal-kernel condition. Corollary~\ref{cor:noTRSB} recovers the conventional gap equations and excludes time-reversal breaking, interband or frequency sign changes, odd-frequency components and spin flips from superconducting global minima. This does not classify other stationary solutions.
+
+\setcounter{theorem}{4}
+
+\subsection{Finitely many bands, infinite frequencies}
+On the infinite chain, $V$ consists of all positive frequencies in the $p$ bands. The energy $\Hc$ has no exterior field. The admissible set $\Ac$ consists of spins with finite frequency-weighted deviation from $\Nc$, as specified in Appendix~\ref{sec:discrete-setting}. Hypothesis (H5) requires each band pair's positive-lag couplings to be summable. Neither finite-window bridge in Corollaries~\ref{cor:tc} and~\ref{cor:noTRSB} is asserted on the infinite chain.
+
+\begin{theorem}[Infinite-window thermodynamic uniqueness]
+\label{thm:infinite-proved}
+Assume \textup{(H1)} to \textup{(H5)}. Define $r$ by the supremum in
+\eqref{eq:Q} over nonzero finitely supported real vectors on $V$.
+\begin{enumerate}
+\item If $r\le1$, the normal state is the unique global minimizer of
+$\Hc$ on $\Ac$, and $\Hc(S)>0$ for every $S\ne\Nc$.
+\item If $r>1$, there is a unique admissible
+$\gamma^*\in(0,\pi/2)^V$ such that the global minimizers on $\Ac$ are
+exactly $R_z(\chi)S[\gamma^*]$. Their energy is strictly negative;
+every other admissible configuration has strictly larger energy.
+\item Among admissible even planar configurations with
+$\gamma\in[0,\pi/2]^V$, the stationary configurations are precisely the
+normal state and, when $r>1$, $S[\gamma^*]$.
+\end{enumerate}
+This does not classify stationary points outside the first quadrant and
+makes no assertion about a single critical temperature or thermal reentrance.
+\end{theorem}
+
+Proof in Appendix~\ref{sec:infinite-proof}.
+\subsection{Non-atomic Fermi surface}\label{fs:sec:setting}
+Let $X$ be the angular space, with a standard non-atomic probability measure $\mu$ that includes the density of states. The kernel hypotheses (A1) to (A4) are in Appendix~\ref{fs:sec:definitions}. Configurations are identified up to almost-everywhere equality.
+
+Here $V=X\times\mathbb N_0$ indexes angles and positive frequencies, $\nu$ is $\mu$ times counting measure, and $w(x,n)=2n+1$ is the frequency weight. The energy $H$ is measured from the normal state $N$ on the admissible space $\Ad$ in Eq.~\eqref{fs:eq:admissible}. The real weighted space $L^2(w\dd\nu)$ defines $r$ in Eq.~\eqref{fs:eq:Q}; $F$ is the density energy in Eq.~\eqref{fs:eq:F}.
+
+\begin{theorem}\label{fs:thm:main}
+Under (A1) to (A4), the functional $H$ is absolutely convergent on $\Ad$ and attains its global minimum.
+\begin{enumerate}
+\item If $r\le1$, $N$ is the unique minimizer and $H(S)>0$ for every $S\ne N$.
+\item If $r>1$, there is a unique measurable density $\rho_*:V\to(0,1)$ almost everywhere with $\int_Vw\rho_*\dd\nu<\infty$ such that all minimizers are
+\begin{align}\label{fs:eq:canonical}
+ S_\chi(x,n)&=(\sqrt{\rho_*}\cos\chi,\sqrt{\rho_*}\sin\chi,\sqrt{1-\rho_*}),\notag\\
+ S_\chi(x,-n-1)&=(\sqrt{\rho_*}\cos\chi,\sqrt{\rho_*}\sin\chi,-\sqrt{1-\rho_*}),
+\end{align}
+where the density on both lines is evaluated at $(x,n)$ and $\chi$ is one constant modulo $2\pi$. Their energy is strictly negative.
+\item Every minimizing sequence of the density functional \eqref{fs:eq:F} converges to its unique minimizer in both $L^2(w\dd\nu)$ and $L^1(w\dd\nu)$.
+\end{enumerate}
+\end{theorem}
+
+Proof in Appendix~\ref{fs:sec:compact}.
+The criterion includes $r=1$: there is no nonzero density of zero minimum energy at the quadratic stability threshold. The theorem is at fixed temperature and says nothing about a single crossing as temperature changes.
+
+\section{The hidden-convexity mechanism}\label{sec:mechanism}
+Alignment discards only nonnegative phase-loss terms. For aligned spins at paired frequencies, let $\phi,\psi\in[0,\pi]$ be their polar angles and set $\gamma=(\phi+\psi)/2$, $\delta=(\psi-\phi)/2$. Folding replaces $\gamma$ by $\widehat\gamma=\min(\gamma,\pi-\gamma)$ and removes $\delta$. The result satisfies
+\begin{equation}
+ H(S)\ge 2F(\rho),\qquad \rho=\sin^2\widehat\gamma.
+\end{equation}
+Here $H$ denotes the functional in the relevant setting. The finite atomic diagonal convention and the non-atomic integral convention remain distinct. Their exact folding remainders are given in Appendices~\ref{sec:fold} and~\ref{fs:sec:allspin}.
+
+The function $g(\rho)=1-\sqrt{1-\rho}$ is strictly convex. The negative geometric mean and the squared difference of complementary square roots are convex. Their coefficients in $F$ are nonnegative. Thus the density minimizer is unique whenever attainment has been established. The exact decomposition of $F$ into half the even stability form and nonnegative square remainders also settles the marginal case $r=1$: only the normal density minimizes there.
+
+
+Finite-window attainment follows from compactness of the density cube. For the infinite chain, a weighted frequency-tail estimate makes the attractive operator compact, and coercivity bounds the density mass; coordinatewise extraction and Fatou then give attainment. A frequency cutoff on a non-atomic surface has infinite angular rank, so the argument also requires compact angular blocks. We give two direct proofs of attainment, one using a closed convex epigraph and the other a relaxed-amplitude argument whose longitudinal complement saturates strictly. Positive-measure variations take the place of one-site variations, and phase equality propagates through measurable cuts.
+
+The continuum result also controls minimizing sequences. A quantitative convexity gap gives weighted $L^2$ convergence, and compactness, Fatou's lemma and Scheff\'e's lemma then give weighted $L^1$ convergence. The conclusion applies to minimizing density sequences rather than arbitrary mesh stationary solutions or finite-window minimizers.
+
+\section{Three-band branch ordering}\label{sec:cert-main}
+
+The branch gap is
+\begin{equation}\label{eq:branch-gap}
+\Delta\mathcal H:=\Hc(S[\gamma_\pi])-\Hc(S[\gamma_{++}]).
+\end{equation}
+Corollary~\ref{cor:aase} excludes genuinely time-reversal-breaking and nontrivial real $(\pi,\pi)$ configurations from the global minima of the stated three-band model, not from its stationary solutions. The window theorem places the relative-phase-$\pi$ root strictly above the common-phase minimum. The Krawczyk test in ball arithmetic (Appendix~\ref{sec:cert}) gives existence, local root uniqueness and the energy enclosures in Proposition~\ref{prop:cert}. Figure~\ref{fig:branch-gap} plots the lower bounds. Remark~\ref{rem:aasefree} distinguishes the spin and Bardeen-Stephen energies from the functional-integral expression used by Aase et al.
+
+\section{Discussion}\label{sec:scope}
+Equality of finite-window variational and conventional linear instability sets does not show that the multiband set $\{T:r(T)>1\}$ has a single boundary. We do not prove multiband thermal continuity or convergence of frequency-window minimizers. The infinite-chain first-quadrant classification does not cover other stationary configurations; the non-atomic theorem asserts only necessary torque stationarity of minimizers. Finite patch discretizations are covered when their own kernels satisfy (H1) to (H4), but this does not establish convergence to a continuum solution.
+
+The certified branch is real and preserves time reversal. It matches the sign pattern but not the tabulated gap magnitudes in Ref.~\onlinecite{Aase2023}, Fig.~2(b). We do not evaluate the complex solution reported there or identify the reason for the different reported ordering.
+
+\section{Proof status and reproducibility}\label{sec:verification}
+The theorems are proved by written analysis. The branch comparison is certified by outward interval enclosures, with an independent implementation using \texttt{mpmath.iv} and exact integer matrix arithmetic. Other supplementary calculations are floating-point diagnostics and are not premises of the theorems. No experimental data or material-specific prediction is claimed.
+
+As described in the disclosure at the end of the paper, AI language models assisted with the analytic derivations, helped develop the verification programs and drew the schematic in Fig.~\ref{fig:folding}. The author directed this work and reviewed the arguments.
+
+The Lean~4.35.0 and Mathlib~v4.35.0 developments~\cite{Lean4,Mathlib2020} check the finite hidden-convexity core, finite attainment and density uniqueness, and the phase-alignment algebra. The window theorem is formalized conditionally: it assumes the reduction to folded configurations and the final assembly of the support and equality arguments, which are not themselves formalized. For the infinite chain, nine further declarations check the finite weighted algebra and the graph-theoretic steps; for the continuum, six more check pointwise inequalities. None of this formalizes the full theorems. The infinite sums, compactness, weak lower semicontinuity and measurable phase propagation are handled only in the written proofs. The Lean statements about rational orderings assume that the roots lie in the displayed enclosures; that the roots exist is established by the interval programs.
+
+\section*{Acknowledgments and disclosure}\label{sec:ai}
+D.R.\ conceived and directed the program, selected and framed the problems, orchestrated the research and the verification, wrote and edited the manuscript extensively, and reviewed the full manuscript and its arguments in depth. He takes responsibility for the final work. Under his direction, LLM-based agents configured as Anthropic Claude Opus~5.5 and Sonnet~5.5 generated proofs, computer-assisted certificates, implementations, Lean sources and manuscript drafts and edits, and performed independent validation. An agent configured as OpenAI Codex GPT-6.1 edited the manuscript and independently implemented interval verification. An agent configured as OpenAI GPT-6.1 Sol developed the non-atomic proof and its finite algebraic core (\texttt{FSCore.lean}), prepared the Fermi-surface release packaging, and merged and edited the manuscript. These are the model labels used for the respective work, not independently observed serving identities. Model agreement is not a proof. No LLM is an author.
+
+This work was carried out at, and funded by, SuperMatics Inc. It received no external funding. The author is a founder of SuperMatics Inc., which develops software and computational intelligence for superconductivity and materials research. The author declares no other competing interests.
+
+\section*{Data and code availability}
+No experimental data were generated or used. The supplement (certificates, scripts and Lean sources) is archived at Zenodo, DOI \suppdoi, and at \url{https://github.com/SuperMatics-Inc/eliashberg-uniqueness}. See also the Supplemental Material~\cite{SupplementalMaterial}. Mathlib is fetched under its own license.
+
+\appendix
+\setcounter{theorem}{1}
+\input{finite-proofs}
+\input{infinite-window}
+\input{fermi-surface-proofs}
+\input{certificate-proof}
+\raggedright
+\renewcommand{\bibfont}{\footnotesize}
+\bibliography{refs}
+\end{document}

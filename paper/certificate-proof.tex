@@ -1,0 +1,45 @@
+\section{Interval certificate for the three-band model}\label{sec:aase}
+\setcounter{theorem}{6}
+\begin{corollary}[The three-band model of Aase, M{\ae}land and Sudb{\o}]\label{cor:aase}
+The model of~\cite{Aase2023} with an Einstein phonon of frequency $\omega_E$, equal densities of states and $g_{ab}=g_{ba}\ne0$ has $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, where $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$ and $\varpi=\omega_E/(2\pi T)$. It satisfies \textup{(H1)} to \textup{(H4)}. For its finite hard cutoff, or a finite window with a normal pinned exterior, the global minimizer is normal or has one common phase. Thus neither a genuinely TRS-breaking configuration nor a nontrivial real $(\pi,\pi)$ configuration can be a global minimizer of this functional. This says nothing about the existence of other stationary branches or the cause of the published energy ordering.
+\end{corollary}
+
+\begin{remark}\label{rem:aasefree}
+Aase et al.\ select between stationary states by a free energy derived from their functional-integral action~\cite[Sects.~II and~IV, Eqs.~(19) and~(35)]{Aase2023}. We have not verified that their expression coincides with the Bardeen-Stephen expression at solutions of the Eliashberg equations; Corollary~\ref{cor:aase} uses the Bardeen-Stephen free energy and the spin-chain functional, which agree at such solutions up to a factor $2$ (Lemma~\ref{lem:BS}).
+\end{remark}
+
+\setcounter{theorem}{8}
+
+\begin{proposition}[Certified ordering at $g_{11}=0.8g$]\label{prop:cert}
+Take the parameters of~\cite[Fig.~2(b)]{Aase2023}: $g=85$\,meV, $g_{11}=0.8g$, $g_{22}=1.4g$, $g_{33}=0.005g$, $g_{12}=10^{-4}g$, $g_{13}=g_{23}=0.003g$, $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ in every band, and the window $M=175$ (cutoff $1100$\,meV); set $N_a=1$ (the common $N_F$ is absorbed into $\lambda$). For both the frozen exterior and the hard cutoff there are boxes $\Gamma_{++},\Gamma_\pi\subset(-\pi/2,\pi/2)^{V_M}$ of radius at most $8.8\times10^{-13}$ in the maximum norm such that $\nabla K$ has exactly one zero $\gamma_{++}\in\Gamma_{++}$ and exactly one zero $\gamma_\pi\in\Gamma_\pi$. All coordinates of $\gamma_{++}$ are positive; the coordinates of $\gamma_\pi$ are positive in band~1 and negative in bands~2 and~3. Both $S[\gamma_{++}]$ and $S[\gamma_\pi]$ are stationary without spin flips, $\gamma_{++}=\gamma^*$, and
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & frozen exterior & hard cutoff\\
+\midrule
+$\Hc(S[\gamma_{++}])$ & $\begin{gathered}-75.120037066569992192\\ {}\pm2.95\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236285293566757956\\ {}\pm3.14\times10^{-19}\end{gathered}$\\[3pt]
+$\Hc(S[\gamma_\pi])$ & $\begin{gathered}-75.120033399520462553\\ {}\pm6.83\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236281622169900901\\ {}\pm3.47\times10^{-19}\end{gathered}$\\[3pt]
+difference & $\begin{gathered}3.66704952964\times10^{-6}\\ {}\pm1.49\times10^{-18}\end{gathered}$ & $\begin{gathered}3.67139685705\times10^{-6}\\ {}\pm5.19\times10^{-18}\end{gathered}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\subsection{Certificate}\label{sec:cert}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cert}]
+Arb ball arithmetic~\cite{Johansson2017Arb}, through python-flint~\cite{PythonFlint}, is used at 160 bits. All coefficients $w$, $D$, $W$ on $V_M$ ($3\times175=525$ coordinates) are computed from exact rationals and an enclosure of $\pi$. Floating-point approximations $\tilde\gamma$ are obtained from an Eliashberg fixed-point solver (common phase) and a real solver started with the gap of band~2 reversed ($\theta=\pi$), each followed by Newton steps on $\nabla K$. For a box $\Gamma=\tilde\gamma+[-\varrho,\varrho]^{V_M}$, let $C$ be a floating-point inverse of the Hessian of $K$ at $\tilde\gamma$ and $H(\Gamma)$ a ball enclosure of the Hessian on $\Gamma$. If
+\[
+\bigl|C\nabla K(\tilde\gamma)\bigr|_v+\varrho\sum_u\bigl|I-CH(\Gamma)\bigr|_{vu}<\varrho\qquad\text{for every }v,
+\]
+the Krawczyk operator maps $\Gamma$ into its interior and certifies exactly one zero~\cite{Krawczyk1969,Neumaier1990}. At that zero, $K\in K(\tilde\gamma)+[-1,1]\,\varrho\sum_v\sup_\Gamma|\partial_vK|$ by the mean value theorem. Choosing $\varrho=10^3\max_v|C\nabla K(\tilde\gamma)|_v$, ball arithmetic verifies strict inclusion and that every coordinate box has fixed sign and absolute value below $\pi/2$. This establishes the sign patterns and stationarity without spin flips. Theorem~\ref{thm:window}(c) identifies the common-phase zero with the global minimizer.
+The displayed differences are interval enclosures, not floating-point subtractions.
+\end{proof}
+
+An independent implementation solves the same equations with SciPy trust-region least squares and Newton polishing, without importing the original solver. It encloses coefficients and elementary functions with \texttt{mpmath.iv} at 60 decimal digits, uses exact integer matrix products for outward dyadic Hessian bounds, and verifies Krawczyk inclusion in boxes of radius $10^{-13}$. A second-order interval Taylor estimate independently places all four root energies inside the displayed enclosures and gives, for the hard-cutoff energy difference, an interval contained in
+\[
+[\,3.6713968570549605,\ 3.6713968570549654\,]\times10^{-6}.
+\]
+The frozen-exterior difference is independently positive as well.
+
+The parameters are transcribed from arXiv:2309.15894v2~\cite{Aase2023}, Results, Fig.~2(b) and Appendix~A: $g=85$\,meV, $g_{11}=0.8g$, $g_{22}=1.4g$, $g_{33}=0.005g$, $g_{12}=0.0001g$, $g_{13}=g_{23}=0.003g$, $N_F=0.005$\,meV$^{-1}$, $\omega_E=20$\,meV and $T=1$\,meV. The cutoff $|\omega_n|\le1100$\,meV gives $M=175$. The published version was not compared. Figure~2(d) instead uses $g_{11}=g$; its complex state is not the certified real branch considered here.

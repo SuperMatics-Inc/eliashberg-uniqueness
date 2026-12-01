@@ -3,3 +3,5 @@
 *.jpg binary
 *.pdf binary
 *.zip binary
+# The canonical manuscript disclosure uses CRLF; keep its raw bytes.
+paper/main.tex -text

@@ -2,7 +2,7 @@
 \label{sec:infinite-proof}
 
 All statements in this section concern a fixed temperature and finitely many
-bands. We retain exactly hypotheses \textup{(H1)}--\textup{(H5)} and take
+bands. We retain exactly hypotheses \textup{(H1)} to \textup{(H5)} and take
 $w_{(a,n)}=N_a(2n+1)$ on $V=[p]\times\mathbb N_0$. In particular, no
 power-law decay of the kernels is assumed. Put $C=\bar\sigma$ and
 $\nu=N_{\min}>0$. The row bounds of Lemma~\ref{lem:coef} give
@@ -30,7 +30,7 @@ test with counting measure, imply
 \begin{equation}\label{eq:inf-schur}
  \|W\|_{\ell^2\to\ell^2}\le C.
 \end{equation}
-For example, Cauchy--Schwarz gives
+Cauchy-Schwarz gives
 $|(Wz)_v|^2\le(\sum_uW_{vu})(\sum_uW_{vu}|z_u|^2)$; summing over
 $v$ and using the column bound proves \eqref{eq:inf-schur} and extends
 $W$ boundedly from the dense finite-support subspace.
@@ -44,11 +44,11 @@ Indeed, $\|B\|\le\nu^{-1/2}$ and
 $\|Q_NB\|\le[\nu(2N+1)]^{-1/2}$. The identity
 $M-P_NMP_N=Q_NM+P_NMQ_N$ and \eqref{eq:inf-schur} prove the bound.
 Thus $M$ is compact and self-adjoint, with $\|M\|\le C/\nu$.
-In particular, compactness holds under H1--H5 alone. Intraband zero lag does
+In particular, compactness holds under H1 to H5 alone. Intraband zero lag does
 not occur in $W$ except through the separately defined, positive-lag
 $W_{vv}=2N_a\lambda_{aa}(2n+1)$.
 
-The same row bounds also give a Hilbert--Schmidt proof. Since
+The same row bounds also give a Hilbert-Schmidt proof. Since
 $0\le W_{vu}\le C$ and
 $(w_vw_u)^{-1}\le(w_v^{-2}+w_u^{-2})/2$, Tonelli gives
 \[
@@ -172,7 +172,7 @@ Equivalently, $2x_vc_v\partial_vF$
 is $w_vx_v+x_v\sum_{u\ne v}D_{vu}c_u-c_v\sum_uW_{vu}x_u$.
 
 \begin{lemma}[Torque on the infinite chain]\label{lem:inf-torque}
-Under \textup{(H1)}--\textup{(H5)}, the local field
+Under \textup{(H1)} to \textup{(H5)}, the local field
 $h_x=w_x\Nc_x+\sum_{y\ne x}J_{xy}S_y$ converges absolutely at each site.
 For an admissible $S[\gamma]$, finite-coordinate differentiation of
 $K$ is legitimate and gives \eqref{eq:gradK}. Moreover,
@@ -310,7 +310,7 @@ two expanded formulas proves exactly \eqref{eq:fold}, with all its
 remainder summands nonnegative. Their series is finite because its
 finite partial sums are the differences of convergent regrouped
 series. In particular zero remainder forces every local site loss to
-vanish.
+vanish. The equality cases follow term by term from absolutely convergent series, not by taking limits of finite-window minimizers.
 
 \begin{proof}[Proof of Theorem~\ref{thm:infinite-proved}]
 Let $\gamma^*=\arcsin\sqrt{\rho^*}$. It is admissible by
@@ -346,5 +346,5 @@ Applying this at each coordinate proves that $S[\gamma^*]$ is stationary.
 The torque lemma and hybrid comparison above
 exclude every other nonzero admissible first-quadrant stationary
 configuration. The normal state is stationary directly.
-This proves part (c).
+This proves part (c) without taking limits of finite-window critical points.
 \end{proof}

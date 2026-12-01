@@ -1,5 +1,98 @@
 \section{Finite-band identities and proof}\label{sec:identities}
-\setcounter{theorem}{3}
+\subsection{Band and frequency definitions}\label{sec:discrete-setting}
+
+Let $p\ge1$ be the number of bands, $[p]=\{1,\dots,p\}$, and $N_a>0$ the density of states of band $a$; set $N_{\min}=\min_aN_a$. The interactions are functions $\lambda_{ab}\colon\NN_0\to[0,\infty)$ of the bosonic Matsubara index; the value $\lambda_{aa}(0)$ never enters the functional and is needed only to write the Eliashberg equations in their usual form. For a phonon spectrum, $\lambda_{ab}(k)=\int_0^\infty\frac{2\Omega}{\Omega^2+(2\pi Tk)^2}\,d\alpha^2F_{ab}(\Omega)$. We assume:
+\begin{itemize}
+\item[\textup{(H1)}] $\lambda_{ab}(k)\ge0$ for all $a,b,k$.
+\item[\textup{(H2)}] $k\mapsto\lambda_{aa}(k)$ is non-increasing on $k\ge1$, and for $a\ne b$, $k\mapsto\lambda_{ab}(k)$ is non-increasing on $k\ge0$.
+\item[\textup{(H3)}] $N_a\lambda_{ab}(k)=N_b\lambda_{ba}(k)$ for all $a,b,k$.
+\item[\textup{(H4)}] Each $\lambda_{aa}$ is either identically zero on $k\ge1$ or positive at every $k\ge1$; each $\lambda_{ab}$, $a\ne b$, is either identically zero or positive at every $k\ge0$. The graph on $[p]$ with an edge between $a\ne b$ whenever $\lambda_{ab}\not\equiv0$ is connected, and $\lambda_{11}\not\equiv0$ if $p=1$.
+\item[\textup{(H5)}] $\Lambda_{ab}:=\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for all $a,b$.
+\end{itemize}
+Under \textup{(H5)} set $\sigma_a:=N_a\sum_b\bigl[(1-\delta_{ab})\lambda_{ab}(0)+2\Lambda_{ab}\bigr]$ and $\bar\sigma:=2\max_a\sigma_a$.
+For a finite window without \textup{(H5)}, use instead $\sigma_a=N_a\sum_b[(1-\delta_{ab})\lambda_{ab}(0)+2\sum_{k=1}^{2M-1}\lambda_{ab}(k)]$ and $\bar\sigma=2\max_a\sigma_a$. These finite row bounds suffice throughout the finite-window proof.
+
+\subsection{The spin chain}
+
+Let $X=[p]\times\ZZ$ with elements $x=(a,j)$, $y=(b,l)$. For $x=(a,j)$ put $\varepsilon_x=\sgn(2j+1)\in\{\pm1\}$ and $\Wd_x=2j+1$, the Matsubara frequency in units of $\pi T$; let $e_z=(0,0,1)$ and $\Nc_x=\varepsilon_xe_z$. A configuration is $S=(S_x)_{x\in X}$ with $S_x\in\mathbb S^2\subset\RR^3$; $\Nc$ is the normal state. Put
+\begin{align}\label{eq:alpha}
+\alpha_x(S)&=1-\varepsilon_xS^z_x=\tfrac12|S_x-\Nc_x|^2\in[0,2],\notag\\
+J_{xy}&=N_a\lambda_{ab}(|j-l|)\quad(x\ne y).
+\end{align}
+so $J$ is symmetric by \textup{(H3)}. With weights $w_x=N_a(|\Wd_x|+\tau_x)$ the energy is
+\begin{equation}\label{eq:H}
+\Hc(S)=\sum_xw_x\alpha_x(S)+\frac12\sum_{x\ne y}J_{xy}\bigl(\varepsilon_x\varepsilon_y-S_x\cdot S_y\bigr).
+\end{equation}
+\emph{Infinite chain.} Here $\tau=0$, and $S$ is admissible if $\sum_xw_x\alpha_x(S)<\infty$; we write $\Ac$ for the admissible configurations. Under \textup{(H1)} to \textup{(H5)} the series~\eqref{eq:H} converges absolutely on $\Ac$ (Lemma~\ref{lem:abs}).
+
+\emph{Window.} For $M\ge1$ let $X_M=[p]\times\{-M,\dots,M-1\}$, and let $\tau\ge0$ be mirror symmetric, $\tau_{(a,-n-1)}=\tau_{(a,n)}$. The window energy $\Hc_{M,\tau}$ is~\eqref{eq:H} with all sums over $X_M$. The \emph{hard cutoff} is $\tau=0$; the \emph{frozen exterior} is
+\begin{equation}\label{eq:taufr}
+\begin{split}
+\tau^{\mathrm{fr}}_{(a,n)}=\tau^{\mathrm{fr}}_{(a,-n-1)}
+&=\sum_b\sum_{t=M-n}^{M+n}\lambda_{ab}(t),\\
+&\hspace{-3em}0\le n\le M-1,
+\end{split}
+\end{equation}
+which under \textup{(H5)} is the restriction of the infinite chain to configurations equal to $\Nc$ outside $X_M$ (Lemma~\ref{lem:exterior}). In the window every configuration is admissible and all sums are finite; \textup{(H5)} is not used.
+
+The local field is $h_x=w_x\Nc_x+\sum_{y\ne x}J_{xy}S_y$. Stationarity means $S_x\times h_x=0$ at every site; conventional Eliashberg solutions additionally require the positive-root and no-flip conditions specified in Lemma~\ref{lem:EL}. A spin flip is a site with $\varepsilon_xS_x^z\le0$. The rotation $R_z(\chi)$ acts sitewise and represents the overall gap phase; it leaves $\Hc$ invariant.
+
+\subsection{Half-chain coefficients}
+
+Let $V=[p]\times\NN_0$ and, in the window, $V_M=[p]\times\{0,\dots,M-1\}$. For $v=(a,n)$ put $v^+=(a,n)$ and $v^-=(a,-n-1)$, the frequencies $\pm\omega_n$, and $w_v=w_{v^+}=w_{v^-}$. For $v=(a,n)$, $u=(b,m)$ let
+\begin{align}\label{eq:AB}
+A_{vu}&=N_a\lambda_{ab}(|n-m|)\quad(u\ne v),\notag\\
+B_{vu}&=N_a\lambda_{ab}(n+m+1),
+\end{align}
+the couplings between equal-sign and opposite-sign frequencies, and
+\begin{equation}\label{eq:DW}
+\begin{aligned}
+D_{vu}&=A_{vu}-B_{vu},\quad W_{vu}=A_{vu}+B_{vu}\quad(u\ne v),\\
+W_{vv}&=2B_{vv},\quad L_v=\tfrac12\sum_{u\ne v}D_{vu},\quad d_v=w_v+2L_v .
+\end{aligned}
+\end{equation}
+For $\gamma\in\RR^V$ the \emph{even planar configuration} $S[\gamma]$ is
+\begin{align}\label{eq:Sgamma}
+S[\gamma]_{v^+}&=(\sin\gamma_v,0,\cos\gamma_v),\notag\\
+S[\gamma]_{v^-}&=(\sin\gamma_v,0,-\cos\gamma_v),
+\end{align}
+which corresponds to a real gap that is even in frequency, and the even-sector energy is
+\begin{equation}\label{eq:K}
+\begin{split}
+K(\gamma)={}&\sum_vw_v(1-\cos\gamma_v)\\
+&+\frac12\sum_{u\ne v}D_{uv}(1-\cos\gamma_u\cos\gamma_v)\\
+&-\frac12\sum_{u,v}W_{uv}\sin\gamma_u\sin\gamma_v .
+\end{split}
+\end{equation}
+By Lemma~\ref{lem:planar}, $\Hc(S[\gamma])=2K(\gamma)$. Let $\Rset=\{\rho\in[0,1]^V:\sum_vw_v\rho_v<\infty\}$, $g(s)=1-\sqrt{1-s}$, and
+\begin{equation}\label{eq:F}
+\begin{split}
+F(\rho)={}&\sum_vw_vg(\rho_v)+\sum_vL_v\rho_v\\
+&+\frac14\sum_{u\ne v}D_{uv}\bigl(\sqrt{1-\rho_u}-\sqrt{1-\rho_v}\bigr)^2\\
+&-\frac12\sum_{u,v}W_{uv}\sqrt{\rho_u\rho_v},
+\end{split}
+\end{equation}
+so that $K(\gamma)=F(\sin^2\gamma)$ for $\gamma\in[0,\pi/2]^V$. Finally, for $y\in\RR^V$ of finite support let
+\begin{equation}\label{eq:Q}
+\begin{split}
+Q(y)&=\sum_vd_vy_v^2-\sum_{u,v}W_{uv}y_uy_v,\\
+r&=\sup_{y\ne0}\frac{\sum_{u,v}W_{uv}y_uy_v}{\sum_vd_vy_v^2}.
+\end{split}
+\end{equation}
+In the window, $r$ is the largest eigenvalue of $d^{-1/2}Wd^{-1/2}$. Lemma~\ref{lem:lin} identifies the set $r>1$ with the conventional linearized instability set; it does not identify the two largest eigenvalues.
+The minimizer is a solution of the Eliashberg equations. For $x=(a,j)$, $y=(b,l)$ write $\lambda_{xy}=\lambda_{ab}(|j-l|)$, including $x=y$.
+
+\begin{corollary}[Linear and thermodynamic transition]\label{cor:tc}
+In the setting of Theorem~\ref{thm:window}, at every $T>0$ the normal state fails to be a global minimizer exactly when $r(T)>1$. If $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band, this is equivalent to the largest eigenvalue $\mu(T)$ of~\eqref{eq:lingap} exceeding one. These are equal \emph{instability sets}; we do not assume that either set has a single boundary temperature. No lower-energy state can occur where the normal state is linearly stable.
+\end{corollary}
+
+\begin{corollary}[No time-reversal breaking, $s_\pm$ or odd-frequency ground states]\label{cor:noTRSB}
+In the setting of Theorem~\ref{thm:window}, assume $\lambda_{aa}(0)<\infty$ for all $a$ and $r>1$. Then every global minimizer solves~\eqref{eq:eliash} with $Z_x>0$, no spin flips and
+\[
+\Delta_x=e^{i\chi}\,|\Wd_x|\tan\gamma^*_v,\qquad |\Wd_x|\tan\gamma^*_v>0\quad(x=v^\pm).
+\]
+with one phase $\chi$ for all bands and frequencies; in particular $\Delta$ is even in frequency and has no sign change between bands. Consequently, a configuration with band-dependent phases (TRS breaking or $s_\pm$), with an odd-frequency component, with a sign change along the frequency axis or with a spin flip is never a global minimizer; if it is a solution of~\eqref{eq:eliash} with $Z>0$, its Bardeen-Stephen free energy~\eqref{eq:BS} is strictly larger than that of the minimizer.
+\end{corollary}
 
 \begin{proposition}[Second variation at the normal state]\label{prop:secvar}
 In the setting of Theorem~\ref{thm:window}, let $\xi=(\xi_x)\in(\RR^2)^{X_M}$ have $|\xi_x|<1$, and set $S(\xi)_x=(\xi_x,\varepsilon_x\sqrt{1-|\xi_x|^2})$. For $i=1,2$ put $p^i_v=\frac12(\xi^i_{v^+}+\xi^i_{v^-})$ and $q^i_v=\frac12(\xi^i_{v^+}-\xi^i_{v^-})$. Then
@@ -9,23 +102,8 @@ Q_{\mathrm{odd}}(q)&=\sum_vd_vq_v^2-\sum_{u\ne v}D_{uv}q_uq_v\ge Q(|q|).
 \end{align}
 Hence the second variation of $\Hc$ at $\Nc$ in the full three-dimensional configuration space is nonnegative if and only if $r\le1$, and for $r>1$ it is negative along a real even-frequency direction.
 \end{proposition}
-\setcounter{theorem}{8}
 
-\begin{proposition}[Certified ordering at $g_{11}=0.8g$]\label{prop:cert}
-Take the parameters of~\cite[Fig.~2(b)]{Aase2023}: $g=85$\,meV, $g_{11}=0.8g$, $g_{22}=1.4g$, $g_{33}=0.005g$, $g_{12}=10^{-4}g$, $g_{13}=g_{23}=0.003g$, $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ in every band, and the window $M=175$ (cutoff $1100$\,meV); set $N_a=1$ (the common $N_F$ is absorbed into $\lambda$). For both the frozen exterior and the hard cutoff there are boxes $\Gamma_{++},\Gamma_\pi\subset(-\pi/2,\pi/2)^{V_M}$ of radius at most $8.8\times10^{-13}$ in the maximum norm such that $\nabla K$ has exactly one zero $\gamma_{++}\in\Gamma_{++}$ and exactly one zero $\gamma_\pi\in\Gamma_\pi$. All coordinates of $\gamma_{++}$ are positive; the coordinates of $\gamma_\pi$ are positive in band~1 and negative in bands~2 and~3. Both $S[\gamma_{++}]$ and $S[\gamma_\pi]$ are stationary without spin flips, $\gamma_{++}=\gamma^*$, and
-\begin{center}
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
- & frozen exterior & hard cutoff\\
-\midrule
-$\Hc(S[\gamma_{++}])$ & $\begin{gathered}-75.120037066569992192\\ {}\pm2.95\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236285293566757956\\ {}\pm3.14\times10^{-19}\end{gathered}$\\[3pt]
-$\Hc(S[\gamma_\pi])$ & $\begin{gathered}-75.120033399520462553\\ {}\pm6.83\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236281622169900901\\ {}\pm3.47\times10^{-19}\end{gathered}$\\[3pt]
-difference & $\begin{gathered}3.66704952964\times10^{-6}\\ {}\pm1.49\times10^{-18}\end{gathered}$ & $\begin{gathered}3.67139685705\times10^{-6}\\ {}\pm5.19\times10^{-18}\end{gathered}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{proposition}
+\setcounter{theorem}{9}
 
 \begin{lemma}[Phonon kernels]\label{lem:phonon}
 Let $\alpha^2F_{ab}$ be nonnegative Borel measures on $(0,\infty)$ with $N_a\alpha^2F_{ab}=N_b\alpha^2F_{ba}$ and $\int\Omega^{-1}d\alpha^2F_{ab}<\infty$, and let $\lambda_{ab}(k)=\int\frac{2\Omega}{\Omega^2+(2\pi Tk)^2}d\alpha^2F_{ab}(\Omega)$. Then \textup{(H1)} to \textup{(H3)} hold, $\lambda_{aa}(0)\ge\lambda_{aa}(1)$, and each $\lambda_{ab}$ is either identically zero or positive at every $k\ge0$. If moreover $\int d\alpha^2F_{ab}<\infty$, then $\Lambda_{ab}\le(2T)^{-1}\int d\alpha^2F_{ab}$, so \textup{(H5)} holds.
@@ -86,7 +164,7 @@ In physical units $\omega_j=\pi T\Wd_x$ and $\Delta^{\mathrm{phys}}=\pi T\Delta$
 (ii) Since $S_x\times\bar h_x=S_x\times h_x=0$ and $S_x\cdot\bar h_x>0$, $S_x=\bar h_x/|\bar h_x|$. No spin flip gives $\varepsilon_x\bar h^z_x>0$, so $Z_x>0$, and $\bar h_x=N_aZ_x(\operatorname{Re}\Delta_x,\operatorname{Im}\Delta_x,\Wd_x)$ has norm $N_aZ_xE_x$. Writing out $\bar h_x=N_a\bigl[(\Wd_x+\varepsilon_x\tau_x)e_z+\sum_y\lambda_{xy}S_y\bigr]$ with $S_y=(\operatorname{Re}\Delta_y,\operatorname{Im}\Delta_y,\Wd_y)/E_y$ gives~\eqref{eq:eliash}. Conversely, if $(Z,\Delta)$ solves~\eqref{eq:eliash} with $Z>0$, the same computation gives $\bar h_x=N_aZ_xE_xS_x$, so $S_x\times h_x=0$, $S_x\cdot\bar h_x=N_aZ_xE_x>0$ and $\varepsilon_xS^z_x=|\Wd_x|/E_x>0$.
 \end{proof}
 
-The Bardeen--Stephen expression for the condensation free energy~\cite{BardeenStephen1964,Carbotte1990}, written in the present units and summed over bands, is
+The Bardeen-Stephen expression for the condensation free energy~\cite{BardeenStephen1964,Carbotte1990}, written in the present units and summed over bands, is
 \begin{equation}\label{eq:BS}
 \Omega_{\mathrm{BS}}(S)=-\sum_xN_a\bigl(E_x-|\Wd_x|\bigr)\Bigl(Z_x-Z^{\Nc}_x\frac{|\Wd_x|}{E_x}\Bigr),\qquad Z^{\Nc}_x=\frac{|\Wd_x|+\tau_x+\sum_y\lambda_{xy}\varepsilon_x\varepsilon_y}{|\Wd_x|},
 \end{equation}
@@ -106,7 +184,7 @@ Set $t_x=\varepsilon_xS_x^z$ and $q_x=|b_x|+\sum_y\lambda_{xy}\varepsilon_x\vare
 \[
 2\Hc=\sum_xN_a[-\mathcal E_x+q_x+|b_x|(1-t_x)].
 \]
-The sign-aware Bardeen--Stephen expression is
+The sign-aware Bardeen-Stephen expression is
 \begin{align*}
 F_{\rm BS}
 &=-\sum_xN_a(\mathcal E_x-\varepsilon_xB_x^z)
@@ -125,7 +203,7 @@ subtraction yields the exact bridge
 The final cancellation follows from density-weighted reciprocity under $x\leftrightarrow y$. All sums here are finite. No phase or parity restriction entered the sign-aware identity.
 \end{proof}
 
-Thus, at solutions of the Eliashberg equations without spin flips, ordering states by the Bardeen--Stephen free energy is the same as ordering them by $\Hc$.
+Thus, at solutions of the Eliashberg equations without spin flips, ordering states by the Bardeen-Stephen free energy is the same as ordering them by $\Hc$.
 
 \begin{lemma}[Linearized gap equation]\label{lem:lin}
 In the window, assume $\lambda_{aa}(1)\le\lambda_{aa}(0)<\infty$. The real even-frequency solutions of the linearization of~\eqref{eq:eliash} at $\Nc$,
@@ -160,7 +238,7 @@ using $W_{vv}=2B_{vv}$; the cross terms between $p$ and $q$ cancel between $v^+$
 
 \subsection{Alignment and folding}\label{sec:fold}
 
-Throughout this section we work on the finite window: $X=X_M$, $V=V_M$, and $\Ac$ is the full finite configuration space. All sums are finite, independently of \textup{(H5)}. The infinite versions of alignment, folding and their equality cases are justified by absolute convergence in Sec.~\ref{sec:infinite-proof}.
+Throughout this section we work on the finite window: $X=X_M$, $V=V_M$, and $\Ac$ is the full finite configuration space. Convergence of all sums is then automatic, independently of \textup{(H5)}. The infinite versions of alignment, folding and their equality cases are justified separately by absolute convergence in Appendix~\ref{sec:infinite-proof}, not by a limit of these finite identities.
 
 \begin{lemma}[Alignment]\label{lem:align}
 Let $S\in\Ac$ and write $S_x=(r_x\cos\phi_x,r_x\sin\phi_x,z_x)$ with $r_x\ge0$. Let $S'_x=(r_x,0,z_x)$. Then $S'\in\Ac$ and
@@ -214,6 +292,7 @@ where the diagonal $B$ terms gave $-B_{vv}(1-\cos2\gamma_v)=-W_{vv}s_v^2$. The s
 \subsection{Convexity, existence and support}\label{sec:convex}
 
 In this section $V=V_M$, all sums are finite, and $\Rset=[0,1]^{V_M}$.
+Compactness is ordinary compactness of this cube; no infinite-chain existence statement is used.
 The exceptional case in Lemma~\ref{lem:coef} is immediate: $D=W=0$, so the density energy has the unique normal minimizer. In the remaining case the connected-graph arguments below apply.
 
 \begin{lemma}[The $\rho$-functional]\label{lem:rho}
@@ -303,7 +382,7 @@ The first statement is Theorem~\ref{thm:window}(a),(b); the matrix identity and 
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:noTRSB}]
-Let $S=R_z(\chi)S[\gamma^*]$. At a global minimizer $S_x=h_x/|h_x|$ (Lemma~\ref{lem:EL}), and adding the diagonal self-field gives $S_x\cdot\bar h_x=|h_x|+N_a\lambda_{aa}(0)>0$. Also $\varepsilon_xS_x^z=\cos\gamma_v^*>0$. The conventional positive-root no-flip equations follow, with $\Delta_x=e^{i\chi}|\Wd_x|\tan\gamma_v^*$. Theorem~\ref{thm:window}(b) gives strict spin-energy ordering outside this phase circle. Lemma~\ref{lem:BS} converts it to strict Bardeen--Stephen ordering for other positive-$Z$ no-flip solutions.
+Let $S=R_z(\chi)S[\gamma^*]$. At a global minimizer $S_x=h_x/|h_x|$ (Lemma~\ref{lem:EL}), and adding the diagonal self-field gives $S_x\cdot\bar h_x=|h_x|+N_a\lambda_{aa}(0)>0$. Also $\varepsilon_xS_x^z=\cos\gamma_v^*>0$. The conventional positive-root no-flip equations follow, with $\Delta_x=e^{i\chi}|\Wd_x|\tan\gamma_v^*$. Theorem~\ref{thm:window}(b) gives strict spin-energy ordering outside this phase circle. Lemma~\ref{lem:BS} converts it to strict Bardeen-Stephen ordering for other positive-$Z$ no-flip solutions.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:aase}]
