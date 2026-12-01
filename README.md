@@ -1,26 +1,34 @@
 # Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion
 Research record: [Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://supermatics.io/research/eliashberg-uniqueness).
 
+[Read the revised manuscript (PDF)](paper/main.pdf): 28 pages, 386,357 bytes. SHA-256: `ae9a5319ffa1c55e402c7c7a4c6d76d6dd8db4e8d983b3003eed5477530e8b3b`. See [BUILD.md](BUILD.md) to reproduce it.
+
 ## Overview
 
-This paper asks whether an attractive Eliashberg spin model at zero Coulomb pseudopotential can have more than one thermodynamic minimum. Linearized instabilities and numerical solutions alone cannot answer that global question, so the paper proves uniqueness under stated kernel and connectivity assumptions. At fixed temperature, the normal state is the only minimum when the stability ratio $r\le1$; when $r>1$, there is one superconducting minimum up to a common phase. The paper extends this result to an infinite frequency chain and a non-atomic Fermi surface, and separately certifies the energy ordering of only two specified three-band solutions; none of these results is a measurement or a material-specific prediction.
+This paper asks whether an attractive Eliashberg spin model at zero Coulomb pseudopotential can have more than one thermodynamic minimum. A linear instability or a converged numerical solution alone cannot show whether another state has lower energy. Under the stated attraction and connectivity assumptions, the normal state is the only minimum when the stability ratio $r\le1$, and one superconducting phase orbit is the minimum when $r>1$. The results also cover an infinite frequency chain and a non-atomic Fermi surface, while a separate certificate compares only two specified three-band stationary states. These are theoretical results: the certificate gives calculated energy bounds, not measurements or material-specific predictions.
+
+In the schematic, $\phi$ and $\psi$ are mirror-pair polar angles, $\gamma=(\phi+\psi)/2$, $\delta=(\psi-\phi)/2$, and the fold uses $\widehat\gamma=\min(\gamma,\pi-\gamma)$ with $\delta=0$. The variable $\rho\in[0,1]$ is squared transverse density and $g(\rho)=1-\sqrt{1-\rho}$ is the exact profile. In the branch plot, $\gamma_{++}$ labels the all-positive common-phase root, $\gamma_\pi$ the root with relative phase $\pi$, and $\Delta\mathcal H$ the spin energy at $\gamma_\pi$ minus that at $\gamma_{++}$.
 
 ![Proof schematic of phase alignment, folding, and the convex density profile](paper/figures/folding-schematic.png)
+Figure 1. The arrows are illustrative and the schematic uses no model data. Source: the manuscript folding identities and exact profile, rendered by `paper/figures/generate_figures.py`.
 
 ![Certified lower bounds on the two-branch energy gain](paper/figures/certified-branch-gap.png)
+Figure 2. Bars and labels show the certified lower endpoints rounded down in units of $10^{-6}$ of dimensionless spin energy. Complete intervals and parameters are in `certificates/branch-enclosures.json` and `data/model.json`. These calculated bounds are not measurements or material-specific predictions. Source: `paper/figures/generate_figures.py`.
 
-Generate the figures from the repository root with `python -m pip install -r paper/figures/requirements.txt` followed by `python paper/figures/generate_figures.py`.
+To regenerate the figures, use the pinned dependencies and command in [BUILD.md](BUILD.md).
 
 ## Results at a glance
 
 | Result | Conditions | Status | Where |
-|---|---|---|---|
-| Finite-window minimum: normal if $r\le1$, otherwise one superconducting phase orbit; even-planar stationary states: normal always, plus the unique superconducting profile if $r>1$ | $p\ge1$, $N_a>0$; $\lambda_{ab}(k)\ge0$; diagonal $\lambda_{aa}$ non-increasing for $k\ge1$ and off-diagonal $\lambda_{ab}$ for $k\ge0$; $N_a\lambda_{ab}(k)=N_b\lambda_{ba}(k)$; each diagonal is zero or positive at every $k\ge1$, each off-diagonal zero or positive at every $k\ge0$, with connected nonzero interband graph (or $\lambda_{11}\not\equiv0$ if $p=1$); fixed $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, and $r$ on $V_M$. | proved | Theorem 1 |
-| Instability criterion and exclusion of non-TRSB global minima | Same full finite-window hypotheses and boundary conditions as above. The equivalence with $\mu(T)>1$ additionally assumes $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band; exclusion of non-TRSB minima additionally assumes $\lambda_{aa}(0)<\infty$ and $r>1$. | proved | Corollaries 2--3 |
-| Infinite-chain minimum: normal if $r\le1$, otherwise one superconducting phase orbit; even-planar stationary states: normal always, plus the unique superconducting profile if $r>1$ | Same $p,N_a$ and (H1)--(H4) hypotheses stated above, plus (H5) positive-lag summability $\Lambda_{ab}=\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for every pair; fixed $T>0$, the admissible configuration space $\mathcal A$, and $r$ over nonzero finite-support real vectors on $V$. | proved | Theorem 5 |
-| Non-atomic Fermi-surface minimum: normal if $r\le1$, unique common-phase orbit if $r>1$; minimizing density sequences converge in weighted $L^2$ and $L^1$ | Standard non-atomic probability space; measurable finite-a.e. nonnegative kernels reciprocal in $x,y$ and lag-decreasing; uniformly bounded integrated rows; compact angular operators; common positive support across lags irreducible under $\lambda_1$; fixed $T>0$, admissible space $\mathcal A$, and $r$ on real $L^2(w\,d\nu)$. | proved | Theorem 6 |
-| Three-band exclusion of TRSB and nontrivial real $(\pi,\pi)$ global minima | Aase et al. Einstein model with frequency $\omega_E$, equal densities of states, and symmetric nonzero couplings; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, where $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$ and $\varpi=\omega_E/(2\pi T)$; (H1)--(H4); hard cutoff or finite window with normal pinned exterior. | proved | Corollary 7 |
-| Common-phase branch has lower spin energy than the $\gamma_\pi$ branch: positive certified gap $\Delta\mathcal H=\mathcal H(S[\gamma_\pi])-\mathcal H(S[\gamma_{++}])>0$ | $g=85$ meV; $(g_{11}/g,g_{22}/g,g_{33}/g,g_{12}/g,g_{13}/g,g_{23}/g)=(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$ meV, $T=1$ meV, $N_F=0.005$ meV$^{-1}$, $M=175$ (cutoff $1100$ meV); $N_a=1$, $\mu^*=0$; hard-cutoff and frozen-normal-exterior boundaries. | certified | Proposition 9 |
+| :-- | :-- | :-- | :-- |
+| Finite-window minimum: normal if $r\le1$, otherwise one superconducting phase orbit. Among even planar profiles with angles in $[0,\pi/2]$, only the normal state and, when $r>1$, the superconducting profile are stationary. | (H1) to (H4): $p\ge1$, $N_a>0$, nonnegative density-weighted reciprocal kernels. Diagonal lags $k\ge1$ and off-diagonal lags $k\ge0$ are each non-increasing and either all positive or all zero for each pair. The active band graph is connected, with $\lambda_{11}\not\equiv0$ if $p=1$. Fixed $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, $r$ on $V_M$. | proved | Theorem 1 |
+| Linear and thermodynamic instability sets coincide. A superconducting minimum has a common phase and no frequency sign changes, odd-frequency component or spin flips. | Same finite-window hypotheses. Linear equivalence also uses $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band. The conventional gap and free-energy statements use finite $\lambda_{aa}(0)$, $r>1$, and positive $Z$ for the comparison solutions. | proved | Corollaries 2 and 3 |
+| Proposition 4: the normal-state second variation in the full spin space is nonnegative if and only if $r\le1$; when $r>1$ it is negative along a real even-frequency direction | Same finite-window setting and boundary conditions as Theorem 1; perturbations at each site have $\xi_x\in\mathbb R^2$ with $|\xi_x|<1$. | proved | Proposition 4 |
+| Infinite chain: the same minimum and first-quadrant even-planar stationary classification. | Same $p,N_a,T$ and (H1) to (H4), plus (H5): $\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for every pair. No exterior field; weighted admissible space $\mathcal A$; $r$ over nonzero finitely supported real vectors on $V$. | proved | Theorem 5 |
+| Non-atomic Fermi-surface minimum: normal if $r\le1$, otherwise one superconducting phase orbit. Minimizing density sequences converge in weighted $L^2$ and $L^1$. | Standard non-atomic probability space; fixed $T>0$; measurable, nonnegative, finite-a.e., reciprocal, lag-decreasing kernels. The integrated $\lambda_0+2\sum_{k\ge1}\lambda_k$ rows are uniformly bounded; every lag operator is compact. The common positive support modulo product-null sets has positive $\lambda_1$ integral across each cut with $0<\mu(E)<1$. Weighted admissible space $\mathcal A$; $r$ on real $L^2(w\,d\nu)$. | proved | Theorem 6 |
+| Three-band minima are normal or share one phase, excluding time-reversal breaking and a nontrivial real $(\pi,\pi)$ phase pattern. | Einstein phonon $\omega_E$, equal densities of states $N_F$, and $g_{ab}=g_{ba}\ne0$; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, with $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$ and $\varpi=\omega_E/(2\pi T)$. (H1) to (H4); hard cutoff or finite window with pinned normal exterior. | proved | Corollary 7 |
+| Agreement with the functional-integral free energy of Aase et al. is not established here. | At conventional positive-$Z$ solutions, the Bardeen-Stephen expression equals twice the spin energy; the functional-integral expression is not used. | open | Remark 8 |
+| One root per box, without spin flips. The all-positive root minimizes; the other is positive in band 1 and negative in bands 2 and 3. The gap exceeds $3.66704\times10^{-6}$ (frozen) and $3.67139\times10^{-6}$ (hard). | $g=85$ meV; coupling ratios $(g_{11},g_{22},g_{33},g_{12},g_{13},g_{23})/g=(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$ meV, $T=1$ meV, $N_F=0.005$ meV$^{-1}$ per band, $M=175$ (cutoff $1100$ meV), $N_a=1$ with the common $N_F$ absorbed into $\lambda$, and $\mu^*=0$. Both boundaries; boxes in $(-\pi/2,\pi/2)^{V_M}$, maximum-norm radius $\le8.8\times10^{-13}$. | certified | Proposition 9 |
 
 See the article for the complete hypotheses, definitions, and scope limits. No result asserts a single transition temperature or classifies arbitrary stationary branches.
 
@@ -58,7 +66,7 @@ The output directory contains the logs, their SHA-256 digests, the dependency ve
 The Lean files prove the following parts of the argument. Both Lean and Mathlib use version v4.35.0; see [lean/README.md](lean/README.md) for build instructions.
 
 | Module | Lean result |
-|---|---|
+| :-- | :-- |
 | `KayThermo/Convex.lean` | Continuity, attainment, strict convexity and uniqueness for the finite density functional under the stated hypotheses. |
 | `Multiband/Coefficients.lean`, `Density.lean` | Finite coefficient identities, the substitution of squared transverse components and the normal-state decomposition. |
 | `Multiband/Phase.lean` | Alignment identities and phase and folding rigidity under explicit equality hypotheses. |
@@ -77,9 +85,9 @@ The article gives the full-spin reduction and constructs the physical minimizing
 - `certificates/`: reference interval enclosures and source digests.
 - `lean/`: Lean proofs and dependency versions.
 - `paper/figures/`: figure source, generator, and vector/PNG exports.
-- `_readable/`: readability-revision manuscript source and appendices; its PDF is generated locally and is not tracked.
+- `paper/`: manuscript source and [revised PDF](paper/main.pdf); see [BUILD.md](BUILD.md) for the pinned build.
 
-The companion article, [Zenodo preprint 10.5281/zenodo.24326099](https://doi.org/10.5281/zenodo.24326099), contains the proofs and the dated prior-art comparison. The separate sharp-bounds paper is [arXiv:2611.20496](https://arxiv.org/abs/2611.20496), with supplement [10.5281/zenodo.24270482](https://doi.org/10.5281/zenodo.24270482). This repository also carries a readability revision in `_readable/`; its generated PDF is not tracked.
+The companion article, [Zenodo preprint 10.5281/zenodo.24326099](https://doi.org/10.5281/zenodo.24326099), contains the proofs and the dated prior-art comparison. The separate sharp-bounds paper is [arXiv:2611.20496](https://arxiv.org/abs/2611.20496), with supplement [10.5281/zenodo.24270482](https://doi.org/10.5281/zenodo.24270482).
 
 ## AI use
 
