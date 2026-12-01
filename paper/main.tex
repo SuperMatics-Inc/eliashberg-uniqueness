@@ -37,12 +37,13 @@
   \par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{#1}\centering
 }{\end{minipage}\par\medskip}
 \makeatother
+\newcommand{\resultcolumns}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
 \title{Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion}
 \author{Davis Rens}
-\thanks{ORCID: \href{https://orcid.org/0000-0001-5839-5197}{0000-0001-5839-5197}.}
+\thanks{ORCID: \href{https://orcid.org/0000-0001-5839-5197}{0000-0001-5839-5197}}
 \email{davisrens@gmail.com}
 % AFFILIATION: confirm with Davis at submission
 \affiliation{SuperMatics Inc., Berkeley, California, USA}
@@ -76,10 +77,12 @@ The results are at fixed temperature. They do not establish solver convergence, 
 \end{overviewpanel}
 
 \begin{overviewpanel}{table}
+\caption{Results at a glance. The stationary profiles in the first two theorems are restricted to even planar configurations with polar angles in $[0,\pi/2]$. The certificate concerns two specified roots, not all stationary branches.}
+\label{tab:overview}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}l>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\expandafter\tabular\expandafter{\resultcolumns}
 \toprule
 Result & Conditions & Status & Where \\
 \midrule
@@ -87,14 +90,25 @@ Finite window: the normal state alone minimizes for $r\le1$; otherwise there is 
 The linear and thermodynamic instability sets coincide. A superconducting minimum has a common phase and no frequency sign changes, odd-frequency component or spin flips. & Same finite-window hypotheses. Linear equivalence also uses $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band. The conventional gap and free-energy statements use finite $\lambda_{aa}(0)$, $r>1$, and positive $Z$ for the comparison solutions. & proved & Corollaries~\ref{cor:tc}, \ref{cor:noTRSB} \\
 Full-spin second variation is nonnegative exactly when $r\le1$; otherwise a real even-frequency direction lowers the energy to second order. & Same finite-window hypotheses, with transverse perturbations $\xi_x\in\RR^2$, $|\xi_x|<1$. & proved & Proposition~\ref{prop:secvar} \\
 Infinite chain: the same minimum and first-quadrant even-planar stationary classification. & Same $p,N_a,T$ and (H1) to (H4); (H5) requires $\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for each pair. No exterior field; weighted admissible space $\Ac$. The ratio $r$ is taken over nonzero real vectors of finite support on $V$. & proved & Theorem~\ref{thm:infinite-proved} \\
+\bottomrule
+\endtabular
+\end{overviewpanel}
+
+\begin{overviewpanel}{table}
+\noindent\textsc{Table~\ref{tab:overview}.} Results at a glance (continued).\par\smallskip
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\expandafter\tabular\expandafter{\resultcolumns}
+\toprule
+Result & Conditions & Status & Where \\
+\midrule
 Fermi surface: the normal state alone minimizes for $r\le1$; otherwise there is one superconducting phase orbit. Minimizing density sequences converge in weighted $L^2$ and $L^1$. & Standard non-atomic probability space; $T>0$; measurable nonnegative, finite-a.e., reciprocal, lag-decreasing kernels. The integrated $\lambda_0+2\sum_{k\ge1}\lambda_k$ rows are uniformly bounded; every lag operator is compact. The common positive support modulo product-null sets has positive $\lambda_1$ integral across each cut with $0<\mu(E)<1$. Weighted admissible space $\Ad$; $r$ on real $L^2(w\dd\nu)$. & proved & Theorem~\ref{fs:thm:main} \\
 Three-band minima are normal or share one phase, excluding time-reversal breaking and a nontrivial real $(\pi,\pi)$ phase pattern. & Einstein phonon $\omega_E$, equal densities of states $N_F$, $g_{ab}=g_{ba}\ne0$; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$, $\varpi=\omega_E/(2\pi T)$. (H1) to (H4); hard cutoff or finite window with pinned normal exterior. & proved & Corollary~\ref{cor:aase} \\
 Agreement with the functional-integral free energy of Aase et al. is not established here. & At conventional positive-$Z$ solutions, the Bardeen-Stephen expression equals twice the spin energy; the functional-integral expression is not used. & open & Remark~\ref{rem:aasefree} \\
 One root per box, without spin flips. The all-positive root minimizes; the other is positive in band 1 and negative in bands 2 and 3. The gap exceeds $3.66704\times10^{-6}$ (frozen) and $3.67139\times10^{-6}$ (hard). & $g=85$\,meV; coupling ratios $(g_{11},g_{22},g_{33},g_{12},g_{13},g_{23})/g$ equal $(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ per band, $M=175$ (cutoff $1100$\,meV), $N_a=1$ (common $N_F$ absorbed into $\lambda$), $\mu^*=0$. Both boundaries. Boxes in $(-\pi/2,\pi/2)^{V_M}$, max-norm radius $\le8.8\times10^{-13}$. & certified & Proposition~\ref{prop:cert} \\
 \bottomrule
-\end{tabular}
-\caption{Results at a glance. The stationary profiles in the first two theorems are restricted to even planar configurations with polar angles in $[0,\pi/2]$. The certificate concerns two specified roots, not all stationary branches.}
-\label{tab:overview}
+\endtabular
 \end{overviewpanel}
 
 \section{Introduction}\label{sec:intro}
