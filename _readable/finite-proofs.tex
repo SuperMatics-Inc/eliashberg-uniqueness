@@ -1,0 +1,311 @@
+\section{Finite-band identities and proof}\label{sec:identities}
+\setcounter{theorem}{3}
+
+\begin{proposition}[Second variation at the normal state]\label{prop:secvar}
+In the setting of Theorem~\ref{thm:window}, let $\xi=(\xi_x)\in(\RR^2)^{X_M}$ have $|\xi_x|<1$, and set $S(\xi)_x=(\xi_x,\varepsilon_x\sqrt{1-|\xi_x|^2})$. For $i=1,2$ put $p^i_v=\frac12(\xi^i_{v^+}+\xi^i_{v^-})$ and $q^i_v=\frac12(\xi^i_{v^+}-\xi^i_{v^-})$. Then
+\begin{align}\label{eq:secvar}
+\Hc(S(\xi))&=\sum_{i=1,2}\bigl[Q(p^i)+Q_{\mathrm{odd}}(q^i)\bigr]+O(|\xi|^4),\notag\\
+Q_{\mathrm{odd}}(q)&=\sum_vd_vq_v^2-\sum_{u\ne v}D_{uv}q_uq_v\ge Q(|q|).
+\end{align}
+Hence the second variation of $\Hc$ at $\Nc$ in the full three-dimensional configuration space is nonnegative if and only if $r\le1$, and for $r>1$ it is negative along a real even-frequency direction.
+\end{proposition}
+\setcounter{theorem}{8}
+
+\begin{proposition}[Certified ordering at $g_{11}=0.8g$]\label{prop:cert}
+Take the parameters of~\cite[Fig.~2(b)]{Aase2023}: $g=85$\,meV, $g_{11}=0.8g$, $g_{22}=1.4g$, $g_{33}=0.005g$, $g_{12}=10^{-4}g$, $g_{13}=g_{23}=0.003g$, $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ in every band, and the window $M=175$ (cutoff $1100$\,meV); set $N_a=1$ (the common $N_F$ is absorbed into $\lambda$). For both the frozen exterior and the hard cutoff there are boxes $\Gamma_{++},\Gamma_\pi\subset(-\pi/2,\pi/2)^{V_M}$ of radius at most $8.8\times10^{-13}$ in the maximum norm such that $\nabla K$ has exactly one zero $\gamma_{++}\in\Gamma_{++}$ and exactly one zero $\gamma_\pi\in\Gamma_\pi$. All coordinates of $\gamma_{++}$ are positive; the coordinates of $\gamma_\pi$ are positive in band~1 and negative in bands~2 and~3. Both $S[\gamma_{++}]$ and $S[\gamma_\pi]$ are stationary without spin flips, $\gamma_{++}=\gamma^*$, and
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & frozen exterior & hard cutoff\\
+\midrule
+$\Hc(S[\gamma_{++}])$ & $\begin{gathered}-75.120037066569992192\\ {}\pm2.95\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236285293566757956\\ {}\pm3.14\times10^{-19}\end{gathered}$\\[3pt]
+$\Hc(S[\gamma_\pi])$ & $\begin{gathered}-75.120033399520462553\\ {}\pm6.83\times10^{-19}\end{gathered}$ & $\begin{gathered}-75.236281622169900901\\ {}\pm3.47\times10^{-19}\end{gathered}$\\[3pt]
+difference & $\begin{gathered}3.66704952964\times10^{-6}\\ {}\pm1.49\times10^{-18}\end{gathered}$ & $\begin{gathered}3.67139685705\times10^{-6}\\ {}\pm5.19\times10^{-18}\end{gathered}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{lemma}[Phonon kernels]\label{lem:phonon}
+Let $\alpha^2F_{ab}$ be nonnegative Borel measures on $(0,\infty)$ with $N_a\alpha^2F_{ab}=N_b\alpha^2F_{ba}$ and $\int\Omega^{-1}d\alpha^2F_{ab}<\infty$, and let $\lambda_{ab}(k)=\int\frac{2\Omega}{\Omega^2+(2\pi Tk)^2}d\alpha^2F_{ab}(\Omega)$. Then \textup{(H1)} to \textup{(H3)} hold, $\lambda_{aa}(0)\ge\lambda_{aa}(1)$, and each $\lambda_{ab}$ is either identically zero or positive at every $k\ge0$. If moreover $\int d\alpha^2F_{ab}<\infty$, then $\Lambda_{ab}\le(2T)^{-1}\int d\alpha^2F_{ab}$, so \textup{(H5)} holds.
+\end{lemma}
+
+\begin{proof}
+The integrand is positive and strictly decreasing in $k\ge0$, which gives \textup{(H1)}, \textup{(H2)}, $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ and the dichotomy; \textup{(H3)} is inherited from the measures. Since $t\mapsto2\Omega/(\Omega^2+(2\pi Tt)^2)$ is decreasing on $[0,\infty)$, $\sum_{k\ge1}\frac{2\Omega}{\Omega^2+(2\pi Tk)^2}\le\int_0^\infty\frac{2\Omega\,dt}{\Omega^2+(2\pi Tt)^2}=\frac1{2T}$, and Tonelli's theorem gives the bound on $\Lambda_{ab}$.
+\end{proof}
+
+\begin{lemma}[Coefficients]\label{lem:coef}
+Assume \textup{(H1)} to \textup{(H3)}. Then $D,W$ are symmetric, $0\le D_{uv}\le W_{uv}$ off diagonal and $W_{vv}\ge0$. With the row constants defined in Sec.~\ref{sec:setting} (using \textup{(H5)} only for infinite sums),
+\begin{equation}\label{eq:rowbounds}
+\sum_{y\ne x}J_{xy}\le\sigma_a,\qquad\sum_{u\ne v}A_{vu}\le\sigma_a,\qquad\sum_{u\ne v}D_{vu}\le\sigma_a,\qquad\sum_uW_{vu}\le2\sigma_a\le\bar\sigma .
+\end{equation}
+Under \textup{(H4)}, $W_{uv}>0$ for all $u\ne v$ in distinct actively coupled bands, and also within a band having a positive-lag diagonal interaction. Except when $p=1$ and $\lambda_{11}(k)=0$ for every $k\ge1$, the $W$ graph on $V$ (or $V_M$) and the $J$ graph on $X$ (or $X_M$) are connected. In the exceptional case $J=D=W=0$; a diagonal zero-lag value alone creates no edge.
+\end{lemma}
+
+\begin{proof}
+Symmetry follows from \textup{(H3)}. For $u\ne v$ in the same band, $1\le|n-m|<n+m+1$; for different bands $0\le|n-m|<n+m+1$; in both cases \textup{(H2)} gives $A_{vu}\ge B_{vu}\ge0$, so $0\le D\le W$. For~\eqref{eq:rowbounds}: in band $a$ each lag $k\ge1$ occurs at most twice among $j'\ne j$, so $\sum_{j'\ne j}N_a\lambda_{aa}(|j-j'|)\le2N_a\Lambda_{aa}$; for $b\ne a$, $\sum_{l\in\ZZ}N_a\lambda_{ab}(|j-l|)=N_a(\lambda_{ab}(0)+2\Lambda_{ab})$. The bound for $A$ is the same count restricted to $m\ge0$, and $D\le A$. Since $\sum_uB_{vu}\le N_a\sum_b\Lambda_{ab}\le\sigma_a/2$ and $B_{vv}\le\sigma_a/2$, the diagonal convention gives $\sum_uW_{vu}=\sum_{u\ne v}A_{vu}+\sum_uB_{vu}+B_{vv}\le2\sigma_a$. An active off-diagonal band pair has $B_{uv}>0$ by \textup{(H4)}; the same is true on a diagonal band with a positive-lag interaction. For different bands, lift a path in the connected band graph using intermediate frequency zero. For two vertices in the same band, a positive-lag diagonal interaction connects them directly; otherwise, when $p\ge2$, a neighbouring band $b$ gives the path $(a,n),(b,0),(a,m)$. The same path argument, allowing signed frequencies, applies to $J$. If $p=1$ and all positive lags vanish, every coefficient $J,D,W$ vanishes, regardless of $\lambda_{11}(0)$.
+\end{proof}
+
+\begin{lemma}[Absolute convergence]\label{lem:abs}
+Assume \textup{(H1)} to \textup{(H5)}. For every $x\ne y$ and $S$,
+\begin{equation}\label{eq:pairbound}
+|\varepsilon_x\varepsilon_y-S_x\cdot S_y|\le2(\alpha_x+\alpha_y),
+\end{equation}
+and for $S\in\Ac$, $\sum_{x\ne y}J_{xy}|\varepsilon_x\varepsilon_y-S_x\cdot S_y|\le4\sum_x\sigma_{a(x)}\alpha_x\le\frac{2\bar\sigma}{N_{\min}}\sum_xw_x\alpha_x<\infty$. In particular $\Hc$ is finite on $\Ac$ and $|\Hc(S)|\le(1+\bar\sigma/N_{\min})\sum_xw_x\alpha_x(S)$.
+\end{lemma}
+
+\begin{proof}
+If $\varepsilon_x=\varepsilon_y$, then $\Nc_x=\Nc_y$ and $1-S_x\cdot S_y=\frac12|S_x-S_y|^2\le|S_x-\Nc_x|^2+|S_y-\Nc_y|^2=2\alpha_x+2\alpha_y$. If $\varepsilon_x=-\varepsilon_y$, then $\Nc_x+\Nc_y=0$ and $|{-1}-S_x\cdot S_y|=\frac12|S_x+S_y|^2=\frac12|(S_x-\Nc_x)+(S_y-\Nc_y)|^2\le2\alpha_x+2\alpha_y$. Summing with~\eqref{eq:rowbounds} and $w_x\ge N_{\min}$ gives the rest.
+\end{proof}
+
+\begin{lemma}[Frozen exterior]\label{lem:exterior}
+Assume \textup{(H1)} to \textup{(H5)} and let $S_y=\Nc_y$ for all $y\notin X_M$. Then $S\in\Ac$ and $\Hc(S)=\Hc_{M,\tau^{\mathrm{fr}}}(S|_{X_M})$.
+\end{lemma}
+
+\begin{proof}
+Only sites in $X_M$ contribute to $\sum w\alpha$. Pairs with both sites outside $X_M$ contribute $\varepsilon_x\varepsilon_y-\Nc_x\cdot\Nc_y=0$. A pair with $x\in X_M$, $y\notin X_M$ contributes, counting both orders, $J_{xy}(\varepsilon_x\varepsilon_y-\varepsilon_yS^z_x)=J_{xy}\varepsilon_x\varepsilon_y\alpha_x$. For $x=(a,n)$, $0\le n<M$, the absolutely convergent sum over $y=(b,l)\notin X_M$ is $N_a\alpha_x\sum_b\bigl[\sum_{l\ge M}\lambda_{ab}(l-n)-\sum_{l\le-M-1}\lambda_{ab}(n-l)\bigr]=N_a\alpha_x\sum_b\sum_{t=M-n}^{M+n}\lambda_{ab}(t)=N_a\tau^{\mathrm{fr}}_x\alpha_x$, and the case $x=(a,-n-1)$ is the mirror image.
+\end{proof}
+
+\begin{lemma}[Stationarity and conventional Eliashberg solutions]\label{lem:EL}
+Work on the finite window.
+\begin{enumerate}
+\item[(i)] For $x\in X$, a unit vector $e$ and $t\in\RR$, let $S^t$ be $S$ with $S_x$ rotated by the angle $t$ about $e$. Then $S^t\in\Ac$ and $\frac{d}{dt}\Hc(S^t)|_{t=0}=-e\cdot(S_x\times h_x)$. If $S$ is a global minimizer, then $S_x=h_x/|h_x|$ for all $x$.
+\item[(ii)] Assume $\lambda_{aa}(0)<\infty$ for all $a$ and put $\bar h_x=h_x+N_a\lambda_{aa}(0)S_x$. Let $S$ be stationary without spin flips and with $S_x\cdot\bar h_x>0$ for all $x$. Define $Z_x=\varepsilon_x\bar h^z_x/(N_a|\Wd_x|)$ and $\Delta_x=(\bar h^1_x+i\bar h^2_x)/(N_aZ_x)$. Then $Z_x>0$, $S_x=(\operatorname{Re}\Delta_x,\operatorname{Im}\Delta_x,\Wd_x)/E_x$ with $E_x=(\Wd_x^2+|\Delta_x|^2)^{1/2}$, and
+\begin{equation}\label{eq:eliash}
+Z_x\Wd_x=\Wd_x+\varepsilon_x\tau_x+\sum_y\lambda_{xy}\frac{\Wd_y}{E_y},\qquad Z_x\Delta_x=\sum_y\lambda_{xy}\frac{\Delta_y}{E_y}.
+\end{equation}
+Conversely, every solution of~\eqref{eq:eliash} with $Z>0$ defines a stationary configuration $S_x=(\operatorname{Re}\Delta_x,\operatorname{Im}\Delta_x,\Wd_x)/E_x$ without spin flips and with $S\cdot\bar h>0$.
+\end{enumerate}
+\end{lemma}
+
+In physical units $\omega_j=\pi T\Wd_x$ and $\Delta^{\mathrm{phys}}=\pi T\Delta$, and~\eqref{eq:eliash} is the isotropic multiband Eliashberg system on the imaginary axis at vanishing Coulomb pseudopotential~\cite{Carbotte1990,Marsiglio2020,Aase2023}. For the hard cutoff both equations are truncated to the window; for the frozen exterior, $\varepsilon_x\tau^{\mathrm{fr}}_x=\sum_{y\notin X_M}\lambda_{xy}\varepsilon_y$ is the contribution of the normal-state exterior to $Z$.
+
+\begin{proof}
+(i) The part of $\Hc$ depending on $S_x$ is $w_x-S_x\cdot h_x$. Rotating $S_x$ gives the derivative $-(e\times S_x)\cdot h_x=-e\cdot(S_x\times h_x)$. A global minimizer minimizes this linear expression with its neighbours fixed. If $h_x=0$, flipping only $S_x$ would preserve the minimum but contradict the finite-window classification of global minimizers (whose proof uses only the derivative statement). Thus $h_x\ne0$ and $S_x=h_x/|h_x|$.
+(ii) Since $S_x\times\bar h_x=S_x\times h_x=0$ and $S_x\cdot\bar h_x>0$, $S_x=\bar h_x/|\bar h_x|$. No spin flip gives $\varepsilon_x\bar h^z_x>0$, so $Z_x>0$, and $\bar h_x=N_aZ_x(\operatorname{Re}\Delta_x,\operatorname{Im}\Delta_x,\Wd_x)$ has norm $N_aZ_xE_x$. Writing out $\bar h_x=N_a\bigl[(\Wd_x+\varepsilon_x\tau_x)e_z+\sum_y\lambda_{xy}S_y\bigr]$ with $S_y=(\operatorname{Re}\Delta_y,\operatorname{Im}\Delta_y,\Wd_y)/E_y$ gives~\eqref{eq:eliash}. Conversely, if $(Z,\Delta)$ solves~\eqref{eq:eliash} with $Z>0$, the same computation gives $\bar h_x=N_aZ_xE_xS_x$, so $S_x\times h_x=0$, $S_x\cdot\bar h_x=N_aZ_xE_x>0$ and $\varepsilon_xS^z_x=|\Wd_x|/E_x>0$.
+\end{proof}
+
+The Bardeen--Stephen expression for the condensation free energy~\cite{BardeenStephen1964,Carbotte1990}, written in the present units and summed over bands, is
+\begin{equation}\label{eq:BS}
+\Omega_{\mathrm{BS}}(S)=-\sum_xN_a\bigl(E_x-|\Wd_x|\bigr)\Bigl(Z_x-Z^{\Nc}_x\frac{|\Wd_x|}{E_x}\Bigr),\qquad Z^{\Nc}_x=\frac{|\Wd_x|+\tau_x+\sum_y\lambda_{xy}\varepsilon_x\varepsilon_y}{|\Wd_x|},
+\end{equation}
+where $Z^{\Nc}$ is the normal-state solution of~\eqref{eq:eliash}. Restoring physical units multiplies $\Omega_{\mathrm{BS}}$ by a positive constant.
+
+\begin{lemma}[Free energy]\label{lem:BS}
+For any conventional finite-window positive-$Z$ no-flip solution, $\Omega_{\mathrm{BS}}=2\Hc$. The sign-aware expression in the proof has the same identity for every aligned positive-root spin solution, without phase, parity or no-flip assumptions. This is not a statement about arbitrary anti-aligned spin critical points.
+\end{lemma}
+
+\begin{proof}
+Include diagonal terms in $\lambda_{xy}$ and write $b_x=\Wd_x+\varepsilon_x\tau_x$,
+\[
+B_x=b_xe_z+\sum_y\lambda_{xy}S_y,\qquad
+S_x=B_x/\mathcal E_x,\quad \mathcal E_x>0.
+\]
+Set $t_x=\varepsilon_xS_x^z$ and $q_x=|b_x|+\sum_y\lambda_{xy}\varepsilon_x\varepsilon_y$. Direct expansion of the spin energy gives
+\[
+2\Hc=\sum_xN_a[-\mathcal E_x+q_x+|b_x|(1-t_x)].
+\]
+The sign-aware Bardeen--Stephen expression is
+\begin{align*}
+F_{\rm BS}
+&=-\sum_xN_a(\mathcal E_x-\varepsilon_xB_x^z)
+                  (1-q_x/\mathcal E_x)\\
+&=\sum_xN_a(q_x-\mathcal E_x)(1-t_x).
+\end{align*}
+For conventional $Z>0$ no-flip solutions, $\mathcal E_x=Z_xE_x$, $\varepsilon_xB_x^z=Z_x|\Wd_x|$ and $q_x=Z_x^\Nc|\Wd_x|$, so this is exactly~\eqref{eq:BS}. Since
+\[
+\mathcal E_xt_x=|b_x|+\sum_y\lambda_{xy}\varepsilon_x\varepsilon_y t_y,
+\]
+subtraction yields the exact bridge
+\[
+2\Hc-F_{\rm BS}
+=\sum_{x,y}N_a\lambda_{xy}\varepsilon_x\varepsilon_y(t_x-t_y)=0.
+\]
+The final cancellation follows from density-weighted reciprocity under $x\leftrightarrow y$. All sums here are finite. No phase or parity restriction entered the sign-aware identity.
+\end{proof}
+
+Thus, at solutions of the Eliashberg equations without spin flips, ordering states by the Bardeen--Stephen free energy is the same as ordering them by $\Hc$.
+
+\begin{lemma}[Linearized gap equation]\label{lem:lin}
+In the window, assume $\lambda_{aa}(1)\le\lambda_{aa}(0)<\infty$. The real even-frequency solutions of the linearization of~\eqref{eq:eliash} at $\Nc$,
+\begin{equation}\label{eq:lingap}
+Z^{\Nc}_x\Delta_x=\sum_y\lambda_{xy}\frac{\Delta_y}{|\Wd_y|},\qquad\Delta_{v^-}=\Delta_{v^+},
+\end{equation}
+are exactly $\Delta_{v^\pm}=|\Wd_v|\phi_v$ with $W\phi=d\phi$. Let $\mu$ be the largest eigenvalue of the operator $\Delta\mapsto(Z^{\Nc})^{-1}\sum_y\lambda_{xy}\Delta_y/|\Wd_y|$ on even $\Delta$. Then $\mu\le1$ if and only if $r\le1$.
+\end{lemma}
+
+\begin{proof}
+For $x=v^+$, $\sum_{y\ne x}J_{xy}\varepsilon_x\varepsilon_y=\sum_{u\ne v}A_{vu}-\sum_uB_{vu}=2L_v-B_{vv}$, so $N_aZ^{\Nc}_x|\Wd_x|=d_v-B_{vv}+N_a\lambda_{aa}(0)=:d'_v$, and the same holds at $v^-$. With $\phi_v=\Delta_{v^\pm}/|\Wd_v|$, the right side of~\eqref{eq:lingap} times $N_a$ is $N_a\lambda_{aa}(0)\phi_v+\sum_{u\ne v}A_{vu}\phi_u+\sum_uB_{vu}\phi_u=(W'\phi)_v$ with $W'=W-\operatorname{diag}(B_{vv})+\operatorname{diag}(N_a\lambda_{aa}(0))$. So~\eqref{eq:lingap} reads $d'\phi=W'\phi$, that is $d\phi=W\phi$, and the operator is $d'^{-1}W'$ in the variable $\phi$. Since $B_{vv}=N_a\lambda_{aa}(2n+1)\le N_a\lambda_{aa}(0)$, $d'\ge w>0$, so $d'^{-1}W'$ is similar to the symmetric $d'^{-1/2}W'd'^{-1/2}$, and $\mu\le1$ if and only if $d'-W'\succeq0$. As $d'-W'=d-W$, this holds if and only if $r\le1$.
+Equivalently, with $\widetilde W_{uv}=A_{uv}+B_{uv}$ off diagonal and $\widetilde W_{vv}=N_a\lambda_{aa}(0)+B_{vv}$, the exact identity is
+\begin{equation}\label{eq:matrixbridge}
+\operatorname{diag}(d)-W
+=\operatorname{diag}(N_a Z_v^\Nc|\Wd_v|)-\widetilde W .
+\end{equation}
+Congruence by the positive normal-state diagonal weights therefore identifies the two instability sets, not their eigenvalue values. In the odd-frequency block, $|A-B|\le A+B$ entrywise, so replacing a test vector by its modulus bounds its pairing form by the even one; no odd instability can occur earlier.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:secvar}]
+Since $\xi$ has finite support, $\alpha_x(S(\xi))=\frac12|\xi_x|^2+O(|\xi_x|^4)$ and, for $x\ne y$, $\varepsilon_x\varepsilon_y-S_x\cdot S_y=\frac12\varepsilon_x\varepsilon_y(|\xi_x|^2+|\xi_y|^2)-\xi_x\cdot\xi_y+O(|\xi|^4)$; the pairs with exactly one site in the support contribute $J_{xy}\varepsilon_x\varepsilon_y\alpha_x$, and these series converge by~\eqref{eq:rowbounds}. Hence $\Hc(S(\xi))=\sum_i\mathcal Q(\xi^i)+O(|\xi|^4)$ with $\mathcal Q(f)=\frac12\sum_xc_xf_x^2-\frac12\sum_{x\ne y}J_{xy}f_xf_y$ and $c_x=w_x+\sum_{y\ne x}J_{xy}\varepsilon_x\varepsilon_y=d_v-B_{vv}$ for $x=v^\pm$ (proof of Lemma~\ref{lem:lin}). Insert $f_{v^\pm}=p_v\pm q_v$. Equal-sign pairs carry $A$ and opposite-sign pairs carry $B$, and
+\[
+\begin{aligned}
+\mathcal Q(f)&=\sum_v(d_v-B_{vv})(p_v^2+q_v^2)
+ -\sum_{u\ne v}A_{uv}(p_up_v+q_uq_v)\\
+&\quad-\sum_{u,v}B_{uv}(p_up_v-q_uq_v)
+=Q(p)+Q_{\mathrm{odd}}(q).
+\end{aligned}
+\]
+using $W_{vv}=2B_{vv}$; the cross terms between $p$ and $q$ cancel between $v^+$ and $v^-$ because $\tau$ is mirror symmetric. Since $|D_{uv}|\le W_{uv}$ and $W_{vv}\ge0$, $Q_{\mathrm{odd}}(q)\ge\sum_vd_vq_v^2-\sum_{u,v}W_{uv}|q_u||q_v|=Q(|q|)$. Thus the quadratic part is nonnegative for all $\xi$ if and only if $Q\ge0$ on finitely supported vectors, that is $r\le1$; if $r>1$, take $Q(y)<0$, then $Q(|y|)\le Q(y)<0$ and $\xi^1_{v^\pm}=|y_v|$, $\xi^2=0$ is a real even direction.
+\end{proof}
+
+\subsection{Alignment and folding}\label{sec:fold}
+
+Throughout this section we work on the finite window: $X=X_M$, $V=V_M$, and $\Ac$ is the full finite configuration space. All sums are finite, independently of \textup{(H5)}. The infinite versions of alignment, folding and their equality cases are justified by absolute convergence in Sec.~\ref{sec:infinite-proof}.
+
+\begin{lemma}[Alignment]\label{lem:align}
+Let $S\in\Ac$ and write $S_x=(r_x\cos\phi_x,r_x\sin\phi_x,z_x)$ with $r_x\ge0$. Let $S'_x=(r_x,0,z_x)$. Then $S'\in\Ac$ and
+\[
+\Hc(S)-\Hc(S')=\frac12\sum_{x\ne y}J_{xy}r_xr_y\bigl(1-\cos(\phi_x-\phi_y)\bigr)\ge0,
+\]
+with equality if and only if $\cos(\phi_x-\phi_y)=1$ whenever $J_{xy}r_xr_y>0$.
+\end{lemma}
+
+\begin{proof}
+$\alpha(S')=\alpha(S)$, so $S'\in\Ac$, and both series~\eqref{eq:H} converge absolutely (Lemma~\ref{lem:abs}); subtract them termwise. The $z$-components cancel, and $S'_x\cdot S'_y-S_x\cdot S_y=r_xr_y(1-\cos(\phi_x-\phi_y))\ge0$ with $J\ge0$.
+\end{proof}
+
+\begin{lemma}[Planar energy]\label{lem:planar}
+Let $S$ be planar in the $xz$-plane, $S_{v^+}=(\sin\varphi_v,0,\cos\varphi_v)$ and $S_{v^-}=(\sin\psi_v,0,-\cos\psi_v)$ with $\varphi_v,\psi_v\in\RR$, and $S\in\Ac$. Put $\gamma_v=\frac12(\varphi_v+\psi_v)$, $\delta_v=\frac12(\psi_v-\varphi_v)$ and $\kappa_{uv}=\cos(\delta_u-\delta_v)$. Then, with all series absolutely convergent,
+\begin{equation}\label{eq:planar}
+\begin{aligned}
+\Hc(S)&=\sum_v2w_v(1-\cos\gamma_v\cos\delta_v)\\
+&\quad+\sum_{u\ne v}A_{uv}\bigl(1-\kappa_{uv}\cos(\gamma_u-\gamma_v)\bigr)\\
+&\quad-\sum_{u,v}B_{uv}\bigl(1-\kappa_{uv}\cos(\gamma_u+\gamma_v)\bigr).
+\end{aligned}
+\end{equation}
+In particular $\Hc(S[\gamma])=2K(\gamma)$ for every $\gamma\in\RR^V$ with $\sum_vw_v(1-\cos\gamma_v)<\infty$.
+\end{lemma}
+
+\begin{proof}
+$\alpha_{v^+}+\alpha_{v^-}=2-\cos\varphi_v-\cos\psi_v=2(1-\cos\gamma_v\cos\delta_v)$. The ordered pairs $(u^+,v^+)$ and $(u^-,v^-)$, $u\ne v$, carry $A_{uv}$ and contribute $\frac12A_{uv}[2-\cos(\varphi_u-\varphi_v)-\cos(\psi_u-\psi_v)]=A_{uv}(1-\kappa_{uv}\cos(\gamma_u-\gamma_v))$. The ordered pairs $(u^+,v^-)$ and $(u^-,v^+)$, all $u,v$, carry $B_{uv}$; since $S_{u^+}\cdot S_{v^-}=-\cos(\varphi_u+\psi_v)$, they contribute $\frac12B_{uv}[-2+\cos(\varphi_u+\psi_v)+\cos(\psi_u+\varphi_v)]=-B_{uv}(1-\kappa_{uv}\cos(\gamma_u+\gamma_v))$. Grouping at most four terms of the absolutely convergent series~\eqref{eq:H} (Lemma~\ref{lem:abs}) is allowed. For $S[\gamma]$, $\varphi=\psi=\gamma$ and $\delta=0$; expanding $\cos(\gamma_u\mp\gamma_v)$ and using~\eqref{eq:DW} turns~\eqref{eq:planar} into $2K(\gamma)$, where the diagonal terms give $-B_{vv}(1-\cos2\gamma_v)=-W_{vv}\sin^2\gamma_v$.
+\end{proof}
+
+\begin{lemma}[Fold]\label{lem:fold}
+In Lemma~\textup{\ref{lem:planar}} assume $\varphi_v,\psi_v\in[0,\pi]$, so that $\gamma_v\in[0,\pi]$ and $\delta_v\in[-\pi/2,\pi/2]$. Let $\hat\gamma_v=\min(\gamma_v,\pi-\gamma_v)\in[0,\pi/2]$, $c_v=\cos\gamma_v$, $s_v=\sin\gamma_v=\sin\hat\gamma_v\ge0$ and $\eta_v=\sgn c_v$ ($\eta_v=1$ if $c_v=0$). Then $\sum_vw_v(1-\cos\hat\gamma_v)\le\frac12\sum_xw_x\alpha_x(S)$, $\sin^2\hat\gamma\in\Rset$, and
+\begin{equation}\label{eq:fold}
+\begin{aligned}
+\Hc(S)&=2K(\hat\gamma)+R,\qquad R\ge0,\\
+R&=\sum_v2w_v|c_v|(1-\eta_v\cos\delta_v)\\
+&\quad+\sum_{u\ne v}D_{uv}|c_u||c_v|(1-\eta_u\eta_v\kappa_{uv})\\
+&\quad+\sum_{u\ne v}W_{uv}s_us_v(1-\kappa_{uv}).
+\end{aligned}
+\end{equation}
+where all series converge absolutely.
+\end{lemma}
+
+\begin{proof}
+Since $\cos\delta_v\ge0$, $1-\cos\hat\gamma_v=1-|c_v|\le1-c_v\cos\delta_v$, which gives the first bound, and $\sin^2\hat\gamma_v\le2(1-\cos\hat\gamma_v)$ gives $\sin^2\hat\gamma\in\Rset$. Expanding~\eqref{eq:planar} with $\cos(\gamma_u\mp\gamma_v)=c_uc_v\pm s_us_v$ and~\eqref{eq:DW},
+\[
+\Hc(S)=\sum_v2w_v(1-c_v\cos\delta_v)+\sum_{u\ne v}\bigl[D_{uv}(1-\kappa_{uv}c_uc_v)-W_{uv}\kappa_{uv}s_us_v\bigr]-\sum_vW_{vv}s_v^2,
+\]
+where the diagonal $B$ terms gave $-B_{vv}(1-\cos2\gamma_v)=-W_{vv}s_v^2$. The same expansion for $2K(\hat\gamma)$, with $\cos\hat\gamma=|c|$ and $\sin\hat\gamma=s$, has $\sum_v2w_v(1-|c_v|)$, $\sum_{u\ne v}[D_{uv}(1-|c_u||c_v|)-W_{uv}s_us_v]$ and the same diagonal term $-\sum_vW_{vv}s_v^2$. Each of these series converges absolutely: for $\Hc(S)$ by Lemma~\ref{lem:abs}, and for $K(\hat\gamma)$ because $1-|c_u||c_v|\le(1-|c_u|)+(1-|c_v|)$, $s_us_v\le\frac12(s_u^2+s_v^2)$ and~\eqref{eq:rowbounds}, together with the first bound. Subtracting termwise and using $c_v=\eta_v|c_v|$ gives~\eqref{eq:fold}. Each term of $R$ is nonnegative because $w,D,W\ge0$, $|\kappa|\le1$ and $|\eta|=1$.
+\end{proof}
+
+\subsection{Convexity, existence and support}\label{sec:convex}
+
+In this section $V=V_M$, all sums are finite, and $\Rset=[0,1]^{V_M}$.
+The exceptional case in Lemma~\ref{lem:coef} is immediate: $D=W=0$, so the density energy has the unique normal minimizer. In the remaining case the connected-graph arguments below apply.
+
+\begin{lemma}[The $\rho$-functional]\label{lem:rho}
+Assume \textup{(H1)} to \textup{(H4)} on the finite window. For $\gamma\in[0,\pi/2]^{V_M}$, $K(\gamma)=F(\sin^2\gamma)$, and with $c_v=\sqrt{1-\rho_v}$,
+\begin{equation}\label{eq:decomp}
+F(\rho)=\frac12Q(\sqrt\rho)+\frac12\sum_vw_v(1-c_v)^2+\frac14\sum_{u\ne v}D_{uv}(c_u-c_v)^2,
+\end{equation}
+where $Q(\sqrt\rho)=\sum_vd_v\rho_v-\sum_{u,v}W_{uv}\sqrt{\rho_u\rho_v}$ converges absolutely.
+\end{lemma}
+
+\begin{proof}
+All sums are finite. The identity $K=F(\sin^2\gamma)$ follows from $1-c_uc_v=\frac12(s_u^2+s_v^2)+\frac12(c_u-c_v)^2$ and the definition of $L$. For~\eqref{eq:decomp}, use $g(\rho_v)=\frac12(1-c_v)^2+\frac12\rho_v$.
+\end{proof}
+
+\begin{lemma}[Strict convexity]\label{lem:convex}
+$F$ is strictly convex on $\Rset$ (on $[0,1]^{V_M}$ in the window).
+\end{lemma}
+
+\begin{proof}
+$g$ is strictly convex on $[0,1]$. The map $(\rho_u,\rho_v)\mapsto(\sqrt{1-\rho_u}-\sqrt{1-\rho_v})^2=(1-\rho_u)+(1-\rho_v)-2\sqrt{(1-\rho_u)(1-\rho_v)}$ is convex, since the geometric mean is concave; so is $-\sqrt{\rho_u\rho_v}$; and $\sum L\rho$ is linear. With $w>0$, $D\ge0$ and $W\ge0$ (Lemma~\ref{lem:coef}), $F$ is a sum of convex functions, and the term $w_vg(\rho_v)$ of a coordinate in which $\rho\ne\rho'$ is strictly convex along the segment. All series converge absolutely on the convex set $\Rset$ (Lemma~\ref{lem:rho}), so the inequalities can be summed.
+\end{proof}
+
+In the window, $F$ is the function \lean{Gen w L D W} of the Lean formalization in the ancillary files of arXiv:2611.21773~\cite{RensHiddenConvexity} after an enumeration of $V_M$, and Lemma~\ref{lem:convex} is its theorem \lean{Gen\_strictConvexOn}, whose hypotheses are $w>0$, $D_{uv}\ge0$ for $u\ne v$ and $W\ge0$.
+
+\begin{lemma}[Existence]\label{lem:exist}
+On the finite window, $F$ has a unique minimizer $\rho^*\in[0,1]^{V_M}$.
+\end{lemma}
+
+\begin{proof}
+The finite sum defining $F$ is continuous on the compact cube, so it attains its minimum. Strict convexity (Lemma~\ref{lem:convex}) gives uniqueness.
+\end{proof}
+
+\begin{lemma}[Normal or superconducting]\label{lem:sign}
+$\rho^*=0$ if and only if $r\le1$, and if $r\le1$ then $F(\rho)>0$ for $\rho\in\Rset\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+If $r\le1$, then $Q\ge0$ on every vector. Equation~\eqref{eq:decomp} gives $F(\rho)\ge\frac12\sum_vw_v(1-\sqrt{1-\rho_v})^2>0$ for $\rho\ne0$. If $r>1$, choose $y$ with $Q(y)<0$. As $W\ge0$, $x=|y|$ also has $Q(x)<0$. For small $t>0$, $\rho=t^2x^2$ belongs to the cube and~\eqref{eq:decomp} gives $F(\rho)=\frac12t^2Q(x)+O(t^4)<0$. Hence the minimizer is nonzero.
+\end{proof}
+
+\begin{lemma}[Support]\label{lem:support}
+Assume \textup{(H4)} in addition. If $\rho^*\ne0$, then $\rho^*_v\in(0,1)$ for every $v$.
+\end{lemma}
+
+\begin{proof}
+Write $\rho=\rho^*$. Suppose $\rho_v=1$ and let $\rho'=\rho-se_v$, $0<s<1$. The change in $w_vg$ is $-w_v\sqrt s$; the change in $L_v\rho_v$ is $-L_vs$; the $D$ terms change by $\frac12\sum_{u\ne v}D_{uv}(s-2\sqrt s\sqrt{1-\rho_u})\le\frac12\sum_uD_{vu}s$; and the $W$ terms change by $\sum_{u\ne v}W_{uv}\sqrt{\rho_u}(1-\sqrt{1-s})+\frac12W_{vv}s\le\sum_uW_{vu}s$. By~\eqref{eq:rowbounds}, $F(\rho')-F(\rho)\le-w_v\sqrt s+\bar\sigma s<0$ for small $s$, a contradiction. Now suppose some $\rho_v=0$. As $\rho\ne0$ and the $W$-graph is connected (Lemma~\ref{lem:coef}), there is an edge $\{u,v\}$ with $\rho_v=0<\rho_u$. Let $\rho'=\rho+se_v$. Then $w_vg(s)\le w_vs$, the $L$ term adds $L_vs$, the $D$ terms add $\frac12\sum_{u'\ne v}D_{u'v}\bigl(-s+2\sqrt{1-\rho_{u'}}(1-\sqrt{1-s})\bigr)\le\frac12\sum_{u'}D_{vu'}s$, and the $W$ terms add $-\sqrt s\sum_{u'\ne v}W_{u'v}\sqrt{\rho_{u'}}-\frac12W_{vv}s\le-W_{uv}\sqrt{\rho_u}\sqrt s$. Hence $F(\rho')-F(\rho)\le C s-W_{uv}\sqrt{\rho_u}\sqrt s<0$ for small $s$, a contradiction. All changes involve absolutely convergent series by~\eqref{eq:rowbounds}, and $\rho'\in\Rset$.
+\end{proof}
+
+\begin{lemma}[Critical points in the first quadrant]\label{lem:crit}
+Assume \textup{(H1)} to \textup{(H4)} on the finite window. For every $\gamma\in\RR^{V_M}$, $K$ is differentiable and
+\begin{equation}\label{eq:gradK}
+\partial_vK(\gamma)=w_vs_v+s_v\sum_{u\ne v}D_{vu}c_u-c_v\sum_uW_{vu}s_u\qquad(c=\cos\gamma,\ s=\sin\gamma),
+\end{equation}
+and $S[\gamma]$ is stationary if and only if $\partial_vK(\gamma)=0$ for all $v$. If moreover $\gamma\in[0,\pi/2]^V\setminus\{0\}$ and $\nabla K(\gamma)=0$, then $\gamma\in(0,\pi/2)^V$ and $\sin^2\gamma=\rho^*$.
+\end{lemma}
+
+\begin{proof}
+The $\gamma_v$-dependent part of $K$ is $w_v(1-c_v)+\sum_{u\ne v}D_{vu}(1-c_uc_v)-\sum_{u\ne v}W_{vu}s_us_v-\frac12W_{vv}s_v^2$, whose derivative series is dominated by~\eqref{eq:rowbounds}; this gives~\eqref{eq:gradK}. At $v^+$, $S_{v^+}=(s_v,0,c_v)$ and $h_{v^+}=\bigl(\sum_{u\ne v}A_{vu}s_u+\sum_uB_{vu}s_u,\,0,\,w_v+\sum_{u\ne v}A_{vu}c_u-\sum_uB_{vu}c_u\bigr)$, so $S_{v^+}\times h_{v^+}$ is parallel to $e_y$ and
+\[
+-e_y\cdot(S_{v^+}\times h_{v^+})=w_vs_v+s_v\sum_{u\ne v}(A_{vu}-B_{vu})c_u-c_v\sum_{u\ne v}(A_{vu}+B_{vu})s_u-2B_{vv}s_vc_v=\partial_vK(\gamma).
+\]
+With the reflection $\mathbb M=\operatorname{diag}(1,1,-1)$, $S_{v^-}=\mathbb MS_{v^+}$ and $h_{v^-}=\mathbb Mh_{v^+}$; since $\det\mathbb M=-1$, $\mathbb Ma\times\mathbb Mb=-\mathbb M(a\times b)$, and the torque at $v^-$ vanishes if and only if the torque at $v^+$ does.
+
+Let a nonzero first-quadrant $\gamma$ be critical. If $\gamma_v=\pi/2$, then $\partial_vK=w_v+\sum_{u\ne v}D_{vu}c_u>0$, impossible. If $\gamma_v=0$, then $\partial_vK=-\sum_{u\ne v}W_{vu}s_u=0$ forces all its neighbours to vanish; connectivity would give $\gamma=0$. Thus $\rho=\sin^2\gamma$ is interior and $\partial_{\rho_v}F=\partial_vK/\sin2\gamma_v=0$ for every coordinate. The supporting-hyperplane inequality for differentiable convex $F$ now gives $F(\rho')\ge F(\rho)$ for every point of the finite cube (boundary points follow by continuity). Uniqueness implies $\rho=\rho^*$.
+\end{proof}
+
+\subsection{Classification proof}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Set $V=V_M$, $X=X_M$, with the full finite configuration space. Let $\rho^*$ be the unique minimizer supplied by Lemma~\ref{lem:exist}, and $\gamma^*=\arcsin\sqrt{\rho^*}$. Lemmas~\ref{lem:planar} and~\ref{lem:rho} give $\Hc(S[\gamma^*])=2F(\rho^*)$.
+
+\emph{Lower bound.} Let $S\in\Ac$ and let $S'$ be its alignment (Lemma~\ref{lem:align}). Then $S'_{v^+}=(\sin\varphi_v,0,\cos\varphi_v)$ and $S'_{v^-}=(\sin\psi_v,0,-\cos\psi_v)$ with $\varphi_v,\psi_v\in[0,\pi]$, and Lemmas~\ref{lem:align}, \ref{lem:fold} and~\ref{lem:rho} give
+\begin{equation}\label{eq:chain}
+\Hc(S)\ge\Hc(S')=2K(\hat\gamma)+R\ge2F(\sin^2\hat\gamma)\ge2F(\rho^*)=\Hc(S[\gamma^*]).
+\end{equation}
+Thus $S[\gamma^*]$ is a global minimizer.
+
+\emph{Case $r\le1$.} Lemma~\ref{lem:sign} gives $\rho^*=0$ and minimum zero. Equality throughout~\eqref{eq:chain} forces $\sin^2\hat\gamma=0$ and $R=0$, hence $|c_v|=1$ and $\eta_v\cos\delta_v=1$. Therefore $\eta_v=1$, $\delta_v=0$, and $\varphi_v=\psi_v=0$. Alignment preserves the longitudinal components, so $S=\Nc$. This proves (a).
+
+\emph{Case $r>1$.} Lemmas~\ref{lem:sign} and~\ref{lem:support} give $\rho^*\in(0,1)^V$ and $2F(\rho^*)<0$. Equality throughout~\eqref{eq:chain} gives $\hat\gamma=\gamma^*$ by strict convexity, and $R=0$ forces $\eta_v=1$, $\delta_v=0$, hence $\varphi_v=\psi_v=\gamma_v^*$. Every transverse amplitude is positive. Equality in alignment requires equal azimuths along each edge of the connected $J$-graph, so $S=R_z(\chi)S[\gamma^*]$. Every other configuration has strictly larger energy. This proves (b).
+
+\emph{Stationary first-quadrant configurations.} The normal state is stationary. Lemma~\ref{lem:crit} implies that any nonzero stationary first-quadrant $\gamma$ has $\sin^2\gamma=\rho^*$, hence $r>1$ and $\gamma=\gamma^*$. Conversely a global minimizer is stationary. This proves (c), without classifying stationary configurations outside this quadrant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tc}]
+The first statement is Theorem~\ref{thm:window}(a),(b); the matrix identity and congruence in Lemma~\ref{lem:lin} give the second.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:noTRSB}]
+Let $S=R_z(\chi)S[\gamma^*]$. At a global minimizer $S_x=h_x/|h_x|$ (Lemma~\ref{lem:EL}), and adding the diagonal self-field gives $S_x\cdot\bar h_x=|h_x|+N_a\lambda_{aa}(0)>0$. Also $\varepsilon_xS_x^z=\cos\gamma_v^*>0$. The conventional positive-root no-flip equations follow, with $\Delta_x=e^{i\chi}|\Wd_x|\tan\gamma_v^*$. Theorem~\ref{thm:window}(b) gives strict spin-energy ordering outside this phase circle. Lemma~\ref{lem:BS} converts it to strict Bardeen--Stephen ordering for other positive-$Z$ no-flip solutions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:aase}]
+The interaction in~\cite[Eqs.~(25), (33), (34)]{Aase2023} gives the stated Einstein kernel, namely the kernel of Lemma~\ref{lem:phonon} for $\alpha^2F_{ab}=\frac12\lambda^0_{ab}\omega_E\delta_{\omega_E}$. Thus \textup{(H1)} to \textup{(H3)} hold, and nonzero couplings give \textup{(H4)}. There is no Coulomb term. Apply the finite-window Theorem~\ref{thm:window} and Corollary~\ref{cor:noTRSB}.
+\end{proof}

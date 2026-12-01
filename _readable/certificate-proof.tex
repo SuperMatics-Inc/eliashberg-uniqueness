@@ -1,0 +1,19 @@
+\section{Interval certificate for the three-band model}\label{sec:aase}
+
+\subsection{Certificate}\label{sec:cert}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cert}]
+Arb ball arithmetic~\cite{Johansson2017Arb}, through python-flint~\cite{PythonFlint}, is used at 160 bits. All coefficients $w$, $D$, $W$ on $V_M$ ($3\times175=525$ coordinates) are computed from exact rationals and an enclosure of $\pi$. Floating-point approximations $\tilde\gamma$ are obtained from an Eliashberg fixed-point solver (common phase) and a real solver started with the gap of band~2 reversed ($\theta=\pi$), each followed by Newton steps on $\nabla K$. For a box $\Gamma=\tilde\gamma+[-\varrho,\varrho]^{V_M}$, let $C$ be a floating-point inverse of the Hessian of $K$ at $\tilde\gamma$ and $H(\Gamma)$ a ball enclosure of the Hessian on $\Gamma$. If
+\[
+\bigl|C\nabla K(\tilde\gamma)\bigr|_v+\varrho\sum_u\bigl|I-CH(\Gamma)\bigr|_{vu}<\varrho\qquad\text{for every }v,
+\]
+the Krawczyk operator maps $\Gamma$ into its interior and certifies exactly one zero~\cite{Krawczyk1969,Neumaier1990}. At that zero, $K\in K(\tilde\gamma)+[-1,1]\,\varrho\sum_v\sup_\Gamma|\partial_vK|$ by the mean value theorem. Choosing $\varrho=10^3\max_v|C\nabla K(\tilde\gamma)|_v$, ball arithmetic verifies strict inclusion and that every coordinate box has fixed sign and absolute value below $\pi/2$. This establishes the sign patterns and stationarity without spin flips. Theorem~\ref{thm:window}(c) identifies the common-phase zero with the global minimizer.
+\end{proof}
+
+An independent implementation solves the same equations with SciPy trust-region least squares and Newton polishing, without importing the original solver. It encloses coefficients and elementary functions with \texttt{mpmath.iv} at 60 decimal digits, uses exact integer matrix products for outward dyadic Hessian bounds, and verifies Krawczyk inclusion in boxes of radius $10^{-13}$. A second-order interval Taylor estimate independently places all four root energies inside the displayed enclosures and gives, for the hard-cutoff energy difference, an interval contained in
+\[
+[\,3.6713968570549605,\ 3.6713968570549654\,]\times10^{-6}.
+\]
+The frozen-exterior difference is independently positive as well.
+
+The parameters are transcribed from arXiv:2309.15894v2~\cite{Aase2023}, Results, Fig.~2(b) and Appendix~A: $g=85$\,meV, $g_{11}=0.8g$, $g_{22}=1.4g$, $g_{33}=0.005g$, $g_{12}=0.0001g$, $g_{13}=g_{23}=0.003g$, $N_F=0.005$\,meV$^{-1}$, $\omega_E=20$\,meV and $T=1$\,meV. The cutoff $|\omega_n|\le1100$\,meV gives $M=175$. The published version was not compared. Figure~2(d) instead uses $g_{11}=g$; its complex state is not the certified real branch considered here.

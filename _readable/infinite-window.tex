@@ -1,0 +1,350 @@
+\section{The infinite chain at zero Coulomb pseudopotential}
+\label{sec:infinite-proof}
+
+All statements in this section concern a fixed temperature and finitely many
+bands. We retain exactly hypotheses \textup{(H1)}--\textup{(H5)} and take
+$w_{(a,n)}=N_a(2n+1)$ on $V=[p]\times\mathbb N_0$. In particular, no
+power-law decay of the kernels is assumed. Put $C=\bar\sigma$ and
+$\nu=N_{\min}>0$. The row bounds of Lemma~\ref{lem:coef} give
+\begin{equation}\label{eq:inf-rows}
+ 0\le D_{vu}\le W_{vu}\quad(u\ne v),\qquad
+ \sum_{u\ne v}D_{vu}\le C,\qquad \sum_uW_{vu}\le C.
+\end{equation}
+The matrices are symmetric. We may set $D_{vv}=0$ throughout this section.
+
+We first consider a degenerate case permitted by H4. If $p=1$ and
+$\lambda_{11}(k)=0$ for every $k\ge1$, then $J=D=W=0$ irrespective
+of the unused value $\lambda_{11}(0)$. The full energy is
+$\sum_xw_x\alpha_x$, $r=0$, and its unique minimizer is normal.
+The first-quadrant torque is $w_v\sin\gamma_v$, so only the normal
+state is stationary there. Thus the theorem holds directly.
+In the remaining proof we exclude this case. H4 then makes both the
+$J$-graph and the $W$-graph connected, using finite graph paths.
+
+\subsection{A quantitative compactness estimate under H5}
+
+Let $P_N$ be the orthogonal projection in $\ell^2(V)$ onto the coordinates
+$(a,n)$ with $n<N$, and $Q_N=I-P_N$. Regard $W$ first as a matrix on
+finitely supported vectors. Symmetry and \eqref{eq:inf-rows}, or the Schur
+test with counting measure, imply
+\begin{equation}\label{eq:inf-schur}
+ \|W\|_{\ell^2\to\ell^2}\le C.
+\end{equation}
+For example, Cauchy--Schwarz gives
+$|(Wz)_v|^2\le(\sum_uW_{vu})(\sum_uW_{vu}|z_u|^2)$; summing over
+$v$ and using the column bound proves \eqref{eq:inf-schur} and extends
+$W$ boundedly from the dense finite-support subspace.
+Let $B$ be multiplication by $w_v^{-1/2}$ and $M=BWB$. Then
+\begin{equation}\label{eq:inf-compact-bound}
+ \boxed{\quad\|M-P_NMP_N\|
+ \le\delta_N:=\frac{2C}{\nu\sqrt{2N+1}}
+ \longrightarrow0.\quad}
+\end{equation}
+Indeed, $\|B\|\le\nu^{-1/2}$ and
+$\|Q_NB\|\le[\nu(2N+1)]^{-1/2}$. The identity
+$M-P_NMP_N=Q_NM+P_NMQ_N$ and \eqref{eq:inf-schur} prove the bound.
+Thus $M$ is compact and self-adjoint, with $\|M\|\le C/\nu$.
+In particular, compactness holds under H1--H5 alone. Intraband zero lag does
+not occur in $W$ except through the separately defined, positive-lag
+$W_{vv}=2N_a\lambda_{aa}(2n+1)$.
+
+The same row bounds also give a Hilbert--Schmidt proof. Since
+$0\le W_{vu}\le C$ and
+$(w_vw_u)^{-1}\le(w_v^{-2}+w_u^{-2})/2$, Tonelli gives
+\[
+ \sum_{v,u}|M_{vu}|^2
+ \le \frac C2\sum_{v,u}W_{vu}(w_v^{-2}+w_u^{-2})
+ \le C^2\sum_vw_v^{-2}<\infty.
+\]
+The last series is finite because there are finitely many bands and
+$w_{a,n}=N_a(2n+1)$. This proves compactness without relying on the
+projection decomposition, and uses only the same row bounds.
+
+\subsection{Absolute convergence, coercivity and attainment}
+
+Write $x_v=\sqrt{\rho_v}$, $c_v=\sqrt{1-\rho_v}$ and
+$\xi_v=\sqrt{w_v\rho_v}$ for $\rho\in\Rset$. The elementary bounds
+\begin{equation}\label{eq:inf-elementary}
+ \tfrac12\rho_v\le g(\rho_v)\le\rho_v,\qquad
+ (c_v-c_u)^2\le2(\rho_v+\rho_u),\qquad
+ x_vx_u\le\tfrac12(\rho_v+\rho_u)
+\end{equation}
+and \eqref{eq:inf-rows} imply absolute convergence of all four series
+in \eqref{eq:F}; here $0\le L_v\le C/2$ and
+$\sum_v\rho_v\le\nu^{-1}\sum_vw_v\rho_v$.
+The bounds on $L_v$ and the complement difference need not be sharp.
+Consequently $\Rset$ is a convex domain of finite real energies and
+\begin{equation}\label{eq:inf-quadratic}
+ \sum_{v,u}W_{vu}\sqrt{\rho_v\rho_u}=\langle\xi,M\xi\rangle.
+\end{equation}
+All rearrangements in \eqref{eq:decomp} are therefore legitimate on
+$\Rset$. Also $w_v\le d_v\le w_v+C$, so the forms with diagonal
+weights $w$ and $d$ have the same domain.
+
+Choose $N$ such that $\delta_N\le1/2$. Since the first term of $F$ is
+at least $\|\xi\|^2/2$ and its second and third terms are nonnegative,
+\begin{align}
+ F(\rho)&\ge\tfrac12\|\xi\|^2-\tfrac12\langle\xi,M\xi\rangle\\
+ &\ge\tfrac14\|\xi\|^2-\tfrac12\|M\|\|P_N\xi\|^2
+ \ge\tfrac14\|\xi\|^2-B_N,\label{eq:inf-coercive}\\
+ B_N&:=\tfrac12\|M\|N^2\sum_{a=1}^pN_a.
+\end{align}
+The last inequality uses exactly
+$\sum_{a,n<N}N_a(2n+1)\rho_{a,n}\le N^2\sum_aN_a$.
+
+Let $\rho^j$ be a minimizing sequence. Equation~\eqref{eq:inf-coercive}
+bounds $\|\xi^j\|$. A diagonal subsequence converges coordinatewise to
+$\rho\in[0,1]^V$. Fatou gives $\sum_vw_v\rho_v<\infty$.
+The bounded vectors $\xi^j$ converge coordinatewise, hence weakly in
+$\ell^2$, to $\xi$. Compactness gives $M\xi^j\to M\xi$ strongly,
+and boundedness of $\xi^j$ then yields
+$\langle\xi^j,M\xi^j\rangle\to\langle\xi,M\xi\rangle$.
+The other three series in $F$ have nonnegative, coordinatewise convergent
+terms, so Fatou applies separately to them. Therefore
+$F(\rho)\le\liminf_jF(\rho^j)$, and $F$ attains its infimum.
+
+The finite hidden-convexity argument extends without a compact-domain
+assumption: $g$ is strictly convex, $-\sqrt{st}$ is convex on the positive
+quadrant, and
+$(\sqrt{1-s}-\sqrt{1-t})^2=2-s-t-2\sqrt{(1-s)(1-t)}$
+is convex on the unit square. Multiply these inequalities by the
+nonnegative coefficients and sum the absolutely convergent series.
+If two densities differ at a coordinate $v$, the strictly convex term
+$w_vg(\rho_v)$ supplies a strictly positive Jensen gap. Hence $F$ is
+strictly convex on $\Rset$ and has exactly one minimizer $\rho^*$.
+
+\subsection{Normal instability and strict interior support}
+
+The identity \eqref{eq:decomp} holds on $\Rset$. If $Q\ge0$ on finite
+support, then $Q\ge0$ on its entire weighted domain: truncate a vector,
+use $d_v\le w_v+C$ for convergence of the diagonal term and boundedness
+of $M$ for convergence of the interaction. Thus
+\begin{equation}\label{eq:inf-normal-strict}
+ F(\rho)\ge\tfrac12\sum_vw_v(1-\sqrt{1-\rho_v})^2>0
+ \quad(\rho\ne0).
+\end{equation}
+If $r>1$, choose a finitely supported real $y$ with $Q(y)<0$ and replace
+it by $x=|y|$, which cannot increase $Q$ because $W\ge0$. For small $t$,
+$\rho_v=t^2x_v^2$ belongs to $\Rset$ and
+\begin{equation}\label{eq:inf-descent}
+ F(t^2x^2)=\tfrac12t^2Q(x)+O(t^4)<0.
+\end{equation}
+To justify the remainder even though $D$ has infinitely many entries,
+use $1-\sqrt{1-t^2x_v^2}\le t^2x_v^2$ and
+$(c_v-c_u)^2\le2t^4(x_v^4+x_u^4)$.
+Its sum is bounded by $4Ct^4\sum_vx_v^4$ before the coefficient $1/4$;
+the remaining fourth-order term is bounded by
+$t^4\sum_vw_vx_v^4/2$. Both constants are finite. Hence $\rho^*=0$
+exactly when $r\le1$, and otherwise $F(\rho^*)<0$.
+
+If a minimizing density has $\rho_v=1$, change that coordinate to $1-s$.
+The change of $w_vg$ is $-w_v\sqrt s$, the linear term does not
+increase, the $D$ term increases by at most $Cs/2$, and the attractive
+term increases by at most $Cs$. Thus the total change is at most
+$-w_v\sqrt s+2Cs<0$ for small $s$, a contradiction.
+If $\rho_v=0$ and $\rho_u>0$ on a $W$-edge, changing $\rho_v$ to $s$
+changes the first three terms by at most $(w_v+2C)s$ and the last by at
+most $-W_{vu}\sqrt{\rho_u}\sqrt s$ (the other attractive changes are
+nonpositive). This again decreases $F$ for small $s$. By
+Lemma~\ref{lem:coef}, with the degenerate case excluded, the $W$-graph
+is connected: different bands are joined along active band edges.
+For $p\ge2$, two frequencies in the same band $a$ are joined through
+any neighbouring band $b$ by $(a,n),(b,0),(a,m)$; for $p=1$ the
+positive same-band kernel couples every two distinct frequencies.
+Every path is finite. A nonempty proper support has an edge to its
+complement, which the preceding argument excludes. Thus a nonzero minimizer satisfies
+$0<\rho_v^*<1$ at every vertex.
+
+\subsection{The hybrid competitor and stationary uniqueness}
+
+For an interior density, differentiation with respect to a finite set
+of coordinates is legitimate. On any compact subset of the corresponding
+finite open cube the relevant $x_v,c_v$ are bounded below by a positive
+constant $\delta_0$. The two interaction derivative series are dominated
+respectively by $D_{vu}/(2c_v)$ and $W_{vu}/(2x_v)$; the row bounds
+therefore justify termwise differentiation. Direct differentiation gives
+\begin{equation}\label{eq:inf-partial}
+ \partial_vF(\rho)=
+ \frac{w_v+\sum_{u\ne v}D_{vu}c_u}{2c_v}
+ -\frac{\sum_uW_{vu}x_u}{2x_v}.
+\end{equation}
+Equivalently, $2x_vc_v\partial_vF$
+is $w_vx_v+x_v\sum_{u\ne v}D_{vu}c_u-c_v\sum_uW_{vu}x_u$.
+
+\begin{lemma}[Torque on the infinite chain]\label{lem:inf-torque}
+Under \textup{(H1)}--\textup{(H5)}, the local field
+$h_x=w_x\Nc_x+\sum_{y\ne x}J_{xy}S_y$ converges absolutely at each site.
+For an admissible $S[\gamma]$, finite-coordinate differentiation of
+$K$ is legitimate and gives \eqref{eq:gradK}. Moreover,
+\[
+ -e_y\cdot(S[\gamma]_{v^+}\times h_{v^+})
+ =\partial_vK(\gamma).
+\]
+The torque at $v^-$ vanishes if and only if the torque at $v^+$ does.
+Consequently $S[\gamma]$ is stationary if and only if every
+$\partial_vK$ vanishes. In the first-quadrant interior,
+$\partial_vK=2\sin\gamma_v\cos\gamma_v\,\partial_vF(\sin^2\gamma)$.
+\end{lemma}
+
+\begin{proof}
+The row estimate $\sum_{y\ne x}J_{xy}\le\sigma_a$ and $|S_y|=1$
+give absolute convergence of the field. Differentiating the
+$\gamma_v$-dependent terms of $K$ gives \eqref{eq:gradK}; their
+derivatives are dominated by the finite $D$ and $W$ row sums.
+Writing $s=\sin\gamma$, $c=\cos\gamma$, the field at $v^+$ is
+\[
+ \left(\sum_{u\ne v}A_{vu}s_u+\sum_uB_{vu}s_u,\ 0,\
+ w_v+\sum_{u\ne v}A_{vu}c_u-\sum_uB_{vu}c_u\right).
+\]
+Taking the cross product with $(s_v,0,c_v)$ gives
+\eqref{eq:gradK}, including the diagonal term $-2B_{vv}s_vc_v$.
+Reflection $\mathbb M=\operatorname{diag}(1,1,-1)$ sends the spin
+and field at $v^+$ to those at $v^-$, and
+$(\mathbb Ma)\times(\mathbb Mb)=-\mathbb M(a\times b)$.
+This proves the torque equivalence. The last formula follows from
+\eqref{eq:inf-partial}, or the one-coordinate chain rule.
+For a rotation $S_x(t)$ about a unit axis at one site,
+$|\frac{d}{dt}(S_x(t)\cdot S_y)|\le1$; its interaction derivative
+is dominated by $\sum_{y\ne x}J_{xy}$. Thus zero local torque is
+also necessary for any admissible global minimizer.
+\end{proof}
+
+Let an admissible, nonzero first-quadrant configuration be stationary.
+By Lemma~\ref{lem:inf-torque} its coordinate torques are \eqref{eq:gradK}.
+At a coordinate with $\gamma_v=\pi/2$ its torque is
+$w_v+\sum_{u\ne v}D_{vu}c_u>0$, impossible. At a coordinate with
+$\gamma_v=0$, stationarity forces all its $W$-neighbours to have zero
+sine. Connectivity would force the entire configuration to be normal.
+It follows that its density $\sigma$ is interior and all the derivatives
+\eqref{eq:inf-partial} vanish. Convexity on every finite-coordinate
+slice implies $F(\rho)\ge F(\sigma)$ whenever $\rho$ and $\sigma$
+differ in only finitely many coordinates. This includes slice boundary
+points: restrict to the segment, use the right derivative at its
+interior base point and the elementary supporting-line inequality for
+a convex function on $[0,1]$.
+
+To extend this comparison to every $\rho\in\Rset$, define
+\[
+ \rho^N_{a,n}=\begin{cases}\rho_{a,n},&n<N,\\
+ \sigma_{a,n},&n\ge N,\end{cases}
+ \qquad q_v=\rho_v+\sigma_v.
+\]
+For every $N$, the four summands of $F(\rho^N)$, including their
+coefficients, are bounded in absolute value respectively by
+\begin{equation}\label{eq:inf-hybrid-majorants}
+ w_vq_v,\qquad L_vq_v,\qquad
+ \tfrac12D_{vu}(q_v+q_u)\ (u\ne v),\qquad
+ \tfrac14W_{vu}(q_v+q_u).
+\end{equation}
+Indeed $\rho^N\le q$, $g(s)\le s$, and \eqref{eq:inf-elementary}
+applies. Their total sums are bounded by
+\[
+ \sum_vw_vq_v,\qquad \tfrac C2\sum_vq_v,\qquad
+ C\sum_vq_v,\qquad \tfrac C2\sum_vq_v,
+\]
+all finite since $\sum q_v\le\nu^{-1}\sum w_vq_v<\infty$.
+Every summand converges pointwise to the corresponding summand at
+$\rho$. Dominated convergence proves $F(\rho^N)\to F(\rho)$.
+Alternatively $\xi(\rho^N)\to\xi(\rho)$ in norm by the summable bound
+$|\xi(\rho^N)_v-\xi(\rho)_v|^2\le w_vq_v$ on the disappearing tail,
+which proves convergence of the quadratic term independently.
+Consequently $F(\rho)\ge F(\sigma)$ for every admissible density,
+and strict convexity forces $\sigma=\rho^*$.
+Conversely, an interior minimizing density has zero partial derivatives,
+so gives a stationary even planar configuration. This proves the
+stationary uniqueness assertion once the minimizer is lifted below.
+
+\subsection{Infinite all-spin reduction and its equality cases}
+
+We justify that the finite algebraic alignment and folding mechanisms
+are valid on the infinite admissible space. For $S\in\Ac$, write
+$\alpha_x=1-\varepsilon_xS_x^z$ and let $r_x$ be its transverse
+amplitude. Then $r_x^2\le2\alpha_x$ and
+\[
+ |\varepsilon_x\varepsilon_y-S_x\cdot S_y|
+ \le2(\alpha_x+\alpha_y).
+\]
+The row bound on $J$ and $w_x\ge\nu$ make the interaction absolutely
+summable. Alignment preserves $\alpha$ and the sphere constraint,
+and subtraction of the two absolutely convergent energies yields
+exactly the nonnegative alignment-loss series of Lemma~\ref{lem:align}.
+A zero sum of these nonnegative terms forces equality on every edge
+with positive transverse amplitudes.
+
+For the aligned configuration choose $\varphi_v,\psi_v\in[0,\pi]$ as
+in Lemma~\ref{lem:fold}. Set $\gamma=(\varphi+\psi)/2$,
+$\delta=(\psi-\varphi)/2$ and
+$\hat\gamma=\min(\gamma,\pi-\gamma)$. Since $\cos\delta\ge0$,
+\[
+ \sum_vw_v(1-\cos\hat\gamma_v)
+ \le\tfrac12\sum_xw_x\alpha_x<\infty,
+ \qquad \sin^2\hat\gamma\in\Rset.
+\]
+The regrouping into the planar formula uses at most four terms of an
+absolutely convergent series. To justify also its expanded form, put
+$\beta_v=1-\cos\gamma_v\cos\delta_v$; then $\sum_vw_v\beta_v<\infty$.
+With $c_v=\cos\gamma_v$, $s_v=\sin\gamma_v$ and
+$\kappa_{vu}=\cos(\delta_v-\delta_u)$, one has
+\[
+ 1-c_v\le2\beta_v,\qquad 1-\cos\delta_v\le\beta_v,\qquad
+ s_v^2\le2(1-|c_v|)\le2\beta_v.
+\]
+The first bound follows by separating $c_v\ge0$ and $c_v<0$.
+Furthermore
+$1-\kappa_{vu}\le2[(1-\cos\delta_v)+(1-\cos\delta_u)]$,
+using $|\sin\delta_v\sin\delta_u|
+\le(\sin^2\delta_v+\sin^2\delta_u)/2$,
+$\sin^2\delta\le2(1-\cos\delta)$, and
+$1-ab\le(1-a)+(1-b)$ for $a,b\in[0,1]$.
+Since $1-c_vc_u\le(1-c_v)+(1-c_u)$, it follows that
+\[
+ 0\le1-\kappa_{vu}c_vc_u\le4(\beta_v+\beta_u),
+ \qquad |\kappa_{vu}s_vs_u|\le\beta_v+\beta_u.
+\]
+The row bounds now prove absolute convergence of the separate expanded
+$D$- and $W$-series, including the diagonal term. No independent
+summability assumption on $\delta$ has been used.
+For the folded energy the corresponding absolute convergence follows
+from \eqref{eq:inf-elementary} and \eqref{eq:inf-rows}. Subtracting the
+two expanded formulas proves exactly \eqref{eq:fold}, with all its
+remainder summands nonnegative. Their series is finite because its
+finite partial sums are the differences of convergent regrouped
+series. In particular zero remainder forces every local site loss to
+vanish.
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite-proved}]
+Let $\gamma^*=\arcsin\sqrt{\rho^*}$. It is admissible by
+$g(\rho)\le\rho$ and satisfies
+$\Hc(S[\gamma^*])=2F(\rho^*)$. For every $S\in\Ac$, alignment and
+folding give
+\[
+ \Hc(S)\ge\Hc(S')=2F(\sin^2\hat\gamma)+R
+ \ge2F(\rho^*),\qquad R\ge0.
+\]
+Thus a full-spin global minimizer exists. At any full-spin minimizer,
+all inequalities are equalities and strict convexity gives
+$\sin^2\hat\gamma=\rho^*$.
+If $r\le1$, this density is zero. Thus $|\cos\gamma_v|=1$, and the
+zero local site loss in $R$ forces
+$\eta_v\cos\delta_v=1$, where $\eta_v=\operatorname{sgn}\cos\gamma_v$.
+Because $\cos\delta_v\ge0$, this gives $\eta_v=1$ and $\delta_v=0$;
+the ranges of the angles imply $\varphi_v=\psi_v=0$. Hence $S=\Nc$.
+If $r>1$, support proved above gives
+$\sin\hat\gamma_v>0$ and $|\cos\gamma_v|>0$ at every vertex.
+The same zero local loss forces $\eta_v=1$, $\delta_v=0$, hence
+$\varphi_v=\psi_v=\gamma_v^*$. All transverse amplitudes are positive.
+Equality in alignment therefore forces the azimuthal unit vectors to
+agree along every positive $J$-edge. Lemma~\ref{lem:coef}, outside
+the excluded degenerate case, makes this countable graph connected,
+and propagation along finite paths leaves one common
+unit vector, equivalently one overall $U(1)$ phase. Conversely every
+such rotation has the same minimizing energy. The energy is negative
+by \eqref{eq:inf-descent}. Lemma~\ref{lem:inf-torque} shows that a
+global minimizer has zero local torque, since one-site rotations
+preserve admissibility and their derivatives have summable dominators.
+Applying this at each coordinate proves that $S[\gamma^*]$ is stationary.
+The torque lemma and hybrid comparison above
+exclude every other nonzero admissible first-quadrant stationary
+configuration. The normal state is stationary directly.
+This proves part (c).
+\end{proof}

@@ -1,6 +1,29 @@
 # Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion
 Research record: [Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://supermatics.io/research/eliashberg-uniqueness).
 
+## Overview
+
+This paper asks whether an attractive Eliashberg spin model at zero Coulomb pseudopotential can have more than one thermodynamic minimum. Linearized instabilities and numerical solutions alone cannot answer that global question, so the paper proves uniqueness under stated kernel and connectivity assumptions. At fixed temperature, the normal state is the only minimum when the stability ratio $r\le1$; when $r>1$, there is one superconducting minimum up to a common phase. The paper extends this result to an infinite frequency chain and a non-atomic Fermi surface, and separately certifies the energy ordering of only two specified three-band solutions; none of these results is a measurement or a material-specific prediction.
+
+![Proof schematic of phase alignment, folding, and the convex density profile](paper/figures/folding-schematic.png)
+
+![Certified lower bounds on the two-branch energy gain](paper/figures/certified-branch-gap.png)
+
+Generate the figures from the repository root with `python -m pip install -r paper/figures/requirements.txt` followed by `python paper/figures/generate_figures.py`.
+
+## Results at a glance
+
+| Result | Conditions | Status | Where |
+|---|---|---|---|
+| Finite-window minimum: normal if $r\le1$, otherwise one superconducting phase orbit; even-planar stationary states: normal always, plus the unique superconducting profile if $r>1$ | $p\ge1$, $N_a>0$; $\lambda_{ab}(k)\ge0$; diagonal $\lambda_{aa}$ non-increasing for $k\ge1$ and off-diagonal $\lambda_{ab}$ for $k\ge0$; $N_a\lambda_{ab}(k)=N_b\lambda_{ba}(k)$; each diagonal is zero or positive at every $k\ge1$, each off-diagonal zero or positive at every $k\ge0$, with connected nonzero interband graph (or $\lambda_{11}\not\equiv0$ if $p=1$); fixed $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, and $r$ on $V_M$. | proved | Theorem 1 |
+| Instability criterion and exclusion of non-TRSB global minima | Same full finite-window hypotheses and boundary conditions as above. The equivalence with $\mu(T)>1$ additionally assumes $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band; exclusion of non-TRSB minima additionally assumes $\lambda_{aa}(0)<\infty$ and $r>1$. | proved | Corollaries 2--3 |
+| Infinite-chain minimum: normal if $r\le1$, otherwise one superconducting phase orbit; even-planar stationary states: normal always, plus the unique superconducting profile if $r>1$ | Same $p,N_a$ and (H1)--(H4) hypotheses stated above, plus (H5) positive-lag summability $\Lambda_{ab}=\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for every pair; fixed $T>0$, the admissible configuration space $\mathcal A$, and $r$ over nonzero finite-support real vectors on $V$. | proved | Theorem 5 |
+| Non-atomic Fermi-surface minimum: normal if $r\le1$, unique common-phase orbit if $r>1$; minimizing density sequences converge in weighted $L^2$ and $L^1$ | Standard non-atomic probability space; measurable finite-a.e. nonnegative kernels reciprocal in $x,y$ and lag-decreasing; uniformly bounded integrated rows; compact angular operators; common positive support across lags irreducible under $\lambda_1$; fixed $T>0$, admissible space $\mathcal A$, and $r$ on real $L^2(w\,d\nu)$. | proved | Theorem 6 |
+| Three-band exclusion of TRSB and nontrivial real $(\pi,\pi)$ global minima | Aase et al. Einstein model with frequency $\omega_E$, equal densities of states, and symmetric nonzero couplings; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, where $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$ and $\varpi=\omega_E/(2\pi T)$; (H1)--(H4); hard cutoff or finite window with normal pinned exterior. | proved | Corollary 7 |
+| Common-phase branch has lower spin energy than the $\gamma_\pi$ branch: positive certified gap $\Delta\mathcal H=\mathcal H(S[\gamma_\pi])-\mathcal H(S[\gamma_{++}])>0$ | $g=85$ meV; $(g_{11}/g,g_{22}/g,g_{33}/g,g_{12}/g,g_{13}/g,g_{23}/g)=(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$ meV, $T=1$ meV, $N_F=0.005$ meV$^{-1}$, $M=175$ (cutoff $1100$ meV); $N_a=1$, $\mu^*=0$; hard-cutoff and frozen-normal-exterior boundaries. | certified | Proposition 9 |
+
+See the article for the complete hypotheses, definitions, and scope limits. No result asserts a single transition temperature or classifies arbitrary stationary branches.
+
 The companion article by Davis Rens (SuperMatics Inc.) proves that the attractive multiband Eliashberg spin functional has a unique thermodynamic minimizing state up to a common phase. It treats equal pairing and mass-renormalization kernels at zero Coulomb pseudopotential. The multiband theorem applies to mirror-symmetric finite frequency windows under density-weighted reciprocity, the stated positive-lag kernel hypotheses, and band connectivity. On the infinite chain it also requires positive-lag summability and the article's admissible weighted configuration space.
 
 A second theorem treats an anisotropic Fermi surface on a standard non-atomic probability space. It assumes uniformly summable integrated rows, compact angular operators, and measurable irreducibility. In this setting the article also proves weighted convergence of minimizing density sequences.
@@ -53,8 +76,10 @@ The article gives the full-spin reduction and constructs the physical minimizing
 - `data/model.json`: exact parameters for the three-band example.
 - `certificates/`: reference interval enclosures and source digests.
 - `lean/`: Lean proofs and dependency versions.
+- `paper/figures/`: figure source, generator, and vector/PNG exports.
+- `_readable/`: readability-revision manuscript source and appendices; its PDF is generated locally and is not tracked.
 
-The companion article, [Zenodo preprint 10.5281/zenodo.24326099](https://doi.org/10.5281/zenodo.24326099), contains the proofs and the dated prior-art comparison. The separate sharp-bounds paper is [arXiv:2611.20496](https://arxiv.org/abs/2611.20496), with supplement [10.5281/zenodo.24270482](https://doi.org/10.5281/zenodo.24270482). No manuscript source or PDF is included here.
+The companion article, [Zenodo preprint 10.5281/zenodo.24326099](https://doi.org/10.5281/zenodo.24326099), contains the proofs and the dated prior-art comparison. The separate sharp-bounds paper is [arXiv:2611.20496](https://arxiv.org/abs/2611.20496), with supplement [10.5281/zenodo.24270482](https://doi.org/10.5281/zenodo.24270482). This repository also carries a readability revision in `_readable/`; its generated PDF is not tracked.
 
 ## AI use
 

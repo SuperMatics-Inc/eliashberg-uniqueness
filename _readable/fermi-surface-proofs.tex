@@ -1,0 +1,305 @@
+\section{Non-atomic Fermi-surface proof}\label{fs:sec:compact}
+Tonelli's theorem and the exact lag partition yield, for almost every $(x,n)$,
+\begin{align}\label{fs:eq:exactrows}
+ \int_VW((x,n),u)\dd\nu(u)
+ &=\int_X\left(\lambda_0+2\sum_{k\ge1}\lambda_k\right)(x,y)\dd\mu(y),\notag\\
+ \int_VD((x,n),u)\dd\nu(u)
+ &=\int_X\left(\lambda_0+2\sum_{k=1}^n\lambda_k\right)(x,y)\dd\mu(y).
+\end{align}
+Both are bounded by $C$. Since $|n-m|\le n+m+1$, $D\ge0$. Reciprocity supplies column bounds, and Schur's inequality gives $\|W\|,\|D\|\le C$ on $L^2(\nu)$. The same full row bound holds for $J$ on $\Omega$.
+
+Let $b=w^{-1/2}$, regarded as a multiplication operator, and define
+\begin{equation}
+ M_W=bWb,\qquad M_D=bDb.
+\end{equation}
+Let $P_N$ restrict to layers $n<N$. For either weighted operator,
+\begin{equation}\label{fs:eq:tail}
+ \|M-P_NMP_N\|\le\frac{2C}{\sqrt{2N+1}}.
+\end{equation}
+Indeed $M-PMP=(I-P)M+PM(I-P)$, $\|b\|\le1$, and
+$\|(I-P_N)b\|\le(2N+1)^{-1/2}$. This estimate is the weighted Matsubara compactness mechanism of Appendix~\ref{sec:infinite-proof}, with the angular obligation left explicit.
+
+\begin{lemma}\label{fs:lem:compact}
+Both $M_W$ and $M_D$ are compact on $L^2(\nu)$.
+\end{lemma}
+\begin{proof}
+The projection $P_N$ has infinite angular rank. Nevertheless every block of $P_NMP_N$ is a scalar multiple of a sum or difference of two compact angular operators from (A3). There are finitely many layer blocks, so the compression is compact. Equation~\eqref{fs:eq:tail} expresses $M$ as its operator-norm limit, which is compact.
+\end{proof}
+
+\subsubsection{A measurable spectral-measure sufficient class}\label{fs:sec:EPC}
+Let $(x,y)\mapsto\sigma_{xy}$ be a \emph{measurable kernel of positive Borel measures} on $(0,\infty)$: for every Borel $E\subset(0,\infty)$, $(x,y)\mapsto\sigma_{xy}(E)$ is measurable. Assume symmetry $\sigma_{xy}=\sigma_{yx}$ almost everywhere and domination of measures
+\begin{equation}\label{fs:eq:majorant}
+ 0\le\dd\sigma_{xy}(\omega)\le q(x,y)\dd\beta(\omega),
+\end{equation}
+where $q\ge0$ is symmetric, $q\in L^2(\mu\otimes\mu)$,
+\begin{equation}
+ \esssup_x\int_Xq(x,y)\dd\mu(y)\le Q_0,
+ \quad b_{-1}=\int\omega^{-1}\dd\beta<\infty,
+ \quad b_1=\int\omega\dd\beta<\infty.
+\end{equation}
+For fixed $T>0$, set
+\begin{equation}\label{fs:eq:phonon}
+ \lambda_k(x,y)=\int_{(0,\infty)}
+       \frac{2\omega}{\omega^2+(2\pi Tk)^2}\dd\sigma_{xy}(\omega).
+\end{equation}
+These are measurable by simple-function approximation followed by monotone convergence for integration against a measurable measure kernel. Symmetry and lag order follow pointwise. Moreover
+\begin{align}
+ \lambda_0&\le2b_{-1}q,\notag\\
+ \lambda_0+2\sum_{k\ge1}\lambda_k
+ &\le\left(2b_{-1}+\frac{b_1}{6T^2}\right)q.\label{fs:eq:Cphonon}
+\end{align}
+The latter follows from $2\omega/[\omega^2+(2\pi Tk)^2]\le\omega/(2\pi^2T^2k^2)$ and $\sum_{k\ge1}k^{-2}=\pi^2/6$.
+Thus (A1)--(A3) hold with $C=Q_0(2b_{-1}+b_1/(6T^2))$. Every integrand in \eqref{fs:eq:phonon} is strictly positive on positive phonon frequency, so all lags have exactly the support of the nonzero measures $\sigma_{xy}$. Irreducibility of this support gives (A4).
+
+Measurability of the measure family is essential; symmetry and domination alone do not imply it. For example, $\sigma_{xy}=a(x,y)\delta_1$ with nonmeasurable symmetric $a\in[1,2]$ is dominated by $2\delta_1$, yet produces nonmeasurable lag kernels. This is excluded by the first sentence of this subsection.
+
+The class includes infinite-rank examples. On the unit circle with normalized measure, take
+\begin{equation}\label{fs:eq:Einstein}
+ \sigma_{\theta\phi}=g\exp(\cos(\theta-\phi))\delta_{\omega_0},
+ \qquad g,\omega_0>0.
+\end{equation}
+The bounded positive angular kernel is Hilbert--Schmidt and has nonzero Fourier coefficients at arbitrarily high angular mode. It therefore has infinite rank. All support cuts are positive. Small $g$ gives $C<1$ and hence the normal case; for the trial $y(x,n)=\one_{\{n=0\}}$, the exact row identity gives
+\begin{equation}
+ Q(y)=1-\int_{X^2}\lambda_1\dd\mu^2,
+\end{equation}
+which is negative for sufficiently large $g$. Both alternatives of Theorem~\ref{fs:thm:main} thus occur in this mathematical EPC class.
+
+\subsection{Measurable support and phase rigidity}\label{fs:sec:phase}
+A nonnegative kernel on a measure space is called irreducible here when every measurable cut with two positive-measure sides has positive crossing integral. This definition is modulo null sets and does not assert connectivity of individual angular points.
+
+\begin{lemma}\label{fs:lem:lift}
+Let $I=\N_0$ or $\Z$. Suppose a nonnegative measurable kernel $K$ on $(X\times I)^2$ has, on every pair of layers, positive support exactly $\{h>0\}$ modulo null sets. Under (A4), $K$ is irreducible.
+\end{lemma}
+\begin{proof}
+Suppose a measurable cut $E$ has zero crossing integral. Its nonnegative restriction to the same-layer block $(i,i)$ also vanishes. By angular irreducibility, the section $E_i\subset X$ is null or conull. If two layers had different choices, their cross-layer crossing integral would be positive: on the conull product it has the support of the nonzero kernel $h$. Thus all sections are null or all are conull. Countability of $I$ makes one side of the original cut null, as required.
+\end{proof}
+In particular, this applies to $W$ on $V$ and to $J$ on $\Omega$.
+
+\begin{lemma}[Measurable phase propagation]\label{fs:lem:phase}
+Let $(Y,\eta)$ be a nonzero $\sigma$-finite measure space and $K\ge0$ a symmetric measurable irreducible kernel. Let $a:Y\to(0,\infty)$ and $z:Y\to\mathbb S^1\subset\mathbb C$ be measurable almost everywhere. If
+\begin{equation}\label{fs:eq:phaseloss}
+ \int_{Y^2}K(v,u)a(v)a(u)
+       [1-\operatorname{Re}(z(v)\overline{z(u)})]\dd\eta^2=0,
+\end{equation}
+then $z$ equals one constant phase almost everywhere.
+\end{lemma}
+\begin{proof}
+The integrand is nonnegative, and
+$|z-z'|^2=2(1-\operatorname{Re}(z\overline{z'}))$.
+Since $a>0$ almost everywhere, zero loss implies
+$K(v,u)|z(v)-z(u)|^2=0$ almost everywhere. For either real coordinate $f=\operatorname{Re}z$ or $\operatorname{Im}z$ and every rational $q$, consider $E_q=\{f<q\}$. The two coordinate values differ on $E_q\times E_q^c$, so $K=0$ there almost everywhere. Hence its crossing integral is zero. Irreducibility says that $E_q$ or its complement is null. If $f$ were not essentially constant, a rational strictly between its essential infimum and essential supremum would give a cut with two positive-measure sides, a contradiction. Both coordinates are therefore constant almost everywhere, and their constants have squared norm one. Countably many rational cuts suffice; no uncountable intersection of exceptional sets and no pointwise graph paths are used.
+\end{proof}
+
+\subsection{Hidden convexity and coercivity}\label{fs:sec:density}
+For $0\le t\le1$, write $g(t)=1-\sqrt{1-t}$. Let
+\begin{equation}
+ \Rh=\{\rho:V\to[0,1]\text{ measurable}:\ \int_Vw\rho\dd\nu<\infty\}.
+\end{equation}
+For $\rho\in\Rh$, put $s=\sqrt\rho$, $c=\sqrt{1-\rho}$ and use the density functional~\eqref{fs:eq:F}.
+All four terms are finite separately. Indeed,
+\begin{equation}
+ \rho/2\le g(\rho)\le\rho,\quad
+ (c-c')^2\le2(\rho+\rho'),\quad ss'\le(\rho+\rho')/2,
+\end{equation}
+and the row bounds apply. Set $\xi=\sqrt{w\rho}$; the last double integral is $\ip{\xi}{M_W\xi}$.
+
+\begin{lemma}\label{fs:lem:coercive}
+For some finite $K$, depending only on the kernel bound, every $\rho\in\Rh$ satisfies
+\begin{equation}\label{fs:eq:coercive}
+ F(\rho)\ge\tfrac14\int_Vw\rho\dd\nu-K.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $N$ so that $\delta_N=2C/\sqrt{2N+1}\le1/2$. Since $\mu(X)=1$ and $\rho\le1$,
+$\|P_N\xi\|_2^2\le\sum_{n<N}(2n+1)=N^2$.
+Dropping nonnegative terms from \eqref{fs:eq:F} and using \eqref{fs:eq:tail} gives
+\begin{align*}
+ F(\rho)&\ge\tfrac12\|\xi\|_2^2-\tfrac12\ip{\xi}{M_W\xi}\\
+ &\ge\tfrac12(1-\delta_N)\|\xi\|_2^2
+       -\tfrac12\|M_W\|N^2.
+\end{align*}
+This proves the claim with $K=\|M_W\|N^2/2$. The head estimate uses finite angular measure, not finite angular dimension.
+\end{proof}
+
+\begin{lemma}\label{fs:lem:convex}
+For $\rho,\sigma\in\Rh$ and $0\le t\le1$,
+\begin{align}\label{fs:eq:strongconvex}
+ F((1-t)\rho+t\sigma)\le{}&(1-t)F(\rho)+tF(\sigma)\notag\\
+ &-\tfrac18t(1-t)\|\rho-\sigma\|_{L^2(w\dd\nu)}^2.
+\end{align}
+\end{lemma}
+\begin{proof}
+On $(0,1)$, $g''(t)=1/[4(1-t)^{3/2}]\ge1/4$, and the endpoint inequalities follow by continuity. The $L\rho$ term is linear. The negative geometric mean is convex on the nonnegative quadrant, as is
+\[
+ (\sqrt{1-a}-\sqrt{1-b})^2
+ =2-a-b-2\sqrt{(1-a)(1-b)}.
+\]
+Their kernel coefficients are nonnegative. Integration gives \eqref{fs:eq:strongconvex}. In particular, the density functional is strictly convex on almost-everywhere equivalence classes.
+\end{proof}
+
+\subsection{Attainment by two direct methods}\label{fs:sec:existence}
+\subsubsection{Closed convex functional on a Hilbert space}
+Extend $F$ by $+\infty$ outside $\Rh$ on the real Hilbert space $H_d=L^2(w\dd\nu)$. We first prove norm lower semicontinuity.
+
+Suppose $\rho_j\to\rho$ in $H_d$ with finite liminf energy. Passing to a subsequence realizing that liminf gives energies bounded above; \eqref{fs:eq:coercive} bounds $\int w\rho_j$. An almost-everywhere convergent further subsequence exists. Fatou gives $0\le\rho\le1$ and $\int w\rho<\infty$. The vectors $\xi_j=\sqrt{w\rho_j}$ are bounded in $L^2(\nu)$ and converge almost everywhere to $\xi=\sqrt{w\rho}$. They converge weakly to $\xi$: test first against bounded functions of finite-measure support, using the $L^2$ bound for uniform integrability, then use density in $L^2$. Compactness of $M_W$ gives strong convergence of $M_W\xi_j$ and hence convergence of the attractive quadratic term. Fatou applies to each of the three nonnegative terms of \eqref{fs:eq:F}; the exceptional sets in the double integral remain null by $\sigma$-finiteness. This proves norm lower semicontinuity, including the extended-domain assertion.
+
+The extended functional is convex. Its norm-closed convex epigraph is weakly closed by separation, so $F$ is weakly lower semicontinuous. A minimizing sequence is bounded in $H_d$ since $\rho_j^2\le\rho_j$ and its weighted masses are bounded. Hilbert reflexivity provides a weakly convergent subsequence. Weak lower semicontinuity gives a minimizer in $\Rh$, and Lemma~\ref{fs:lem:convex} makes it unique.
+
+This proof does not assert that square roots preserve the limit of a merely weakly convergent density sequence. Almost-everywhere convergence is used only in the strong-topology closedness step; convexity supplies the subsequent weak step.
+
+\subsubsection{Relaxed amplitudes and strict saturation}
+We give a second attainment proof, independent of the convex-epigraph step, which also identifies the excluded angular relaxation defect. For a minimizing sequence set
+\begin{equation}
+ s_j=\sqrt{\rho_j},\qquad q_j=1-\sqrt{1-\rho_j}.
+\end{equation}
+The mass bound gives boundedness of both in $L^2(w\dd\nu)$ and bounds $\int wq_j$. Extract weak limits $s,q$. The pointwise feasible set
+\begin{equation}\label{fs:eq:disk}
+ 0\le s,\quad0\le q\le1,\quad s^2+(1-q)^2\le1
+\end{equation}
+is convex and closed. Its function-space realization is norm closed by an almost-everywhere subsequence and therefore weakly closed. Thus \eqref{fs:eq:disk} holds for the limit.
+
+The positive linear integral $\int(w+R)q$ is weakly lower semicontinuous on $q\ge0$: it is the supremum of its restrictions to finitely many layers, each a continuous linear functional on $L^2(w\dd\nu)$. In particular $\int wq<\infty$, and $s^2\le2q$ is weighted integrable. Exact expansion of \eqref{fs:eq:F} gives
+\begin{align}\label{fs:eq:G}
+ G(s,q)={}&\int_V(w+R)q\dd\nu
+ -\tfrac12\ip{\sqrt wq}{M_D\sqrt wq}\notag\\
+ &-\tfrac12\ip{\sqrt ws}{M_W\sqrt ws},\qquad
+ G(s_j,q_j)=F(\rho_j).
+\end{align}
+Both quadratic terms converge by compactness. Therefore $G(s,q)\le\inf F$.
+
+Set $c=1-q$ and increase it to $c_{\rm new}=\sqrt{1-s^2}\ge c$, or decrease $q$ to $q_{\rm new}=1-c_{\rm new}$. The equivalent expression
+\begin{align*}
+ G(s,q)={}&\int_Vw(1-c)\dd\nu
+ +\tfrac12\int_{V^2}D(v,u)[1-c(v)c(u)]\dd\nu^2\\
+ &-\tfrac12\int_{V^2}W(v,u)s(v)s(u)\dd\nu^2
+\end{align*}
+shows that this cannot increase the energy. More precisely,
+\begin{align}\label{fs:eq:saturation}
+ G(s,q)-G(s,q_{\rm new})={}&\int_Vw(c_{\rm new}-c)\dd\nu\notag\\
+ &+\tfrac12\int_{V^2}D(v,u)
+ [c_{\rm new}(v)c_{\rm new}(u)-c(v)c(u)]\dd\nu^2\notag\\
+ \ge{}&\int_Vw(c_{\rm new}-c)\dd\nu\ge0.
+\end{align}
+All terms are finite using $\int wq<\infty$. But $s^2\in\Rh$ and $G(s,q_{\rm new})=F(s^2)\ge\inf F$. Equality follows throughout, and the strictly positive weight forces $c_{\rm new}=c$ almost everywhere. The relaxed disk saturates exactly, so no angular amplitude defect remains, and $s^2$ attains the minimum. These two methods share compactness and the energy algebra.
+
+\subsection{Normal-state criterion and strict interiority}\label{fs:sec:dichotomy}
+The identity $c^2=1-\rho$ implies
+\begin{align}\label{fs:eq:squares}
+ F(\rho)={}&\tfrac12Q(\sqrt\rho)
+ +\tfrac12\int_Vw(1-\sqrt{1-\rho})^2\dd\nu\notag\\
+ &+\tfrac14\int_{V^2}D(v,u)(c(v)-c(u))^2\dd\nu^2.
+\end{align}
+Every term is well defined. Since $w\le d\le w+C\le(1+C)w$, the quadratic form domain agrees with $L^2(w\dd\nu)$. Layer truncation and clipping approximate any vector by bounded finite-layer vectors in this norm, and boundedness of $M_W$ gives form convergence. This proves the asserted form-core characterization of $r$.
+
+If $r\le1$, $Q\ge0$, and the middle term of \eqref{fs:eq:squares} is strictly positive for any nonzero density. Thus the density minimizer is zero, including at $r=1$. If $r>1$, the form core supplies a bounded finite-layer $y$ with $Q(y)<0$. Replacing $y$ by $|y|$ cannot increase $Q$ because $W\ge0$. For small $t>0$, $\rho=t^2y^2\in\Rh$, and
+\begin{equation}\label{fs:eq:trial}
+ F(t^2y^2)=\tfrac12t^2Q(y)+O(t^4)<0.
+\end{equation}
+Indeed, if $t^2\|y\|_\infty^2\le1$, then
+$1-\sqrt{1-t^2y^2}\le t^2y^2$ and
+$(c-c')^2\le2t^4(y^4+y'^4)$.
+The two remainders are bounded by $\tfrac12t^4\int wy^4$ and $Ct^4\int y^4$, respectively. Both are finite.
+
+\begin{lemma}\label{fs:lem:interior}
+The nonzero minimizing density satisfies $0<\rho_*<1$ almost everywhere.
+\end{lemma}
+\begin{proof}
+If $\{\rho_*=1\}$ has positive measure, some layer $n$ contains a positive-measure subset $E$ of it. Replace $\rho_*$ by $\rho_*-s\one_E$. The field term decreases by $w_n\sqrt s\,\nu(E)$, while the $L$ term does not increase. The complement-difference term increases by at most $(C/2)s\nu(E)$: the complement initially vanishes on $E$, and every affected cross-pair square increases by at most $s$. The attraction increases by at most $Cs\nu(E)$ using $1-\sqrt{1-s}\le s$ and the row bound, including the pairs inside $E$. Small $s>0$ contradicts minimality. Thus $\rho_*<1$ almost everywhere.
+
+Let $Z=\{\rho_*=0\}$ and $P=\{\rho_*>0\}$. If both had positive measure, Lemma~\ref{fs:lem:lift} would give $\int_{Z\times P}W>0$. Since $\sqrt{\rho_*}>0$ on $P$, countable layer decomposition gives a subset $E\subset Z$ of one layer such that
+\begin{equation}
+ 0<a=\int_{E\times P}W(v,u)\sqrt{\rho_*(u)}\dd\nu^2
+ \le C\nu(E)<\infty.
+\end{equation}
+Replace $\rho_*$ by $\rho_*+s\one_E$. The first three terms of \eqref{fs:eq:F} increase by at most $(w_n+2C)s\nu(E)$; use $L\le C/2$, $1-\sqrt{1-s}\le s$ and $|c-c'|\le1$. The attraction changes by at most $-a\sqrt s$, with a nonpositive self-interaction on $E^2$. Again small $s$ contradicts minimality. Thus $Z$ is null. Both variations use sets of positive measure, not individual angular points.
+\end{proof}
+
+\subsection{All-spin reduction and its equality case}\label{fs:sec:allspin}
+For $S\in\Ad$, write $\alpha=1-\varepsilon S^z$ and let $a$ be its transverse amplitude. Pointwise,
+\begin{equation}\label{fs:eq:allbound}
+ a^2\le2\alpha,\qquad
+ |\varepsilon\varepsilon'-S\cdot S'|\le2(\alpha+\alpha').
+\end{equation}
+The full row bound on $J$ and $w\ge1$ show that \eqref{fs:eq:H} is absolutely convergent. Aligning all transverse directions with the first coordinate preserves admissibility and decreases the energy by the nonnegative quantity
+\begin{equation}\label{fs:eq:align}
+ \frac12\int_{\Omega^2}J(v,u)a(v)a(u)
+ [1-\operatorname{Re}(z(v)\overline{z(u)})]\dd\nu_\Z^2.
+\end{equation}
+On a zero-amplitude set choose any measurable unit phase.
+
+For the aligned planar configuration, write on a positive layer and its negative partner
+\begin{equation}
+ S_+=(\sin\phi,0,\cos\phi),\quad
+ S_-=(\sin\psi,0,-\cos\psi),\quad \phi,\psi\in[0,\pi].
+\end{equation}
+Set
+\begin{gather}
+ \gamma=(\phi+\psi)/2,\quad\delta=(\psi-\phi)/2,\quad
+ c=\cos\gamma,\quad s=\sin\gamma\ge0,\notag\\
+ \eta=\operatorname{sgn}(c)\quad(\eta=1\text{ at }c=0),\quad
+ \kappa(v,u)=\cos(\delta(v)-\delta(u)),\notag\\
+ \widehat\gamma=\min(\gamma,\pi-\gamma).
+\end{gather}
+The scalar trigonometric expansion gives
+\begin{equation}\label{fs:eq:fold}
+ H(S_{\rm aligned})=2F(\sin^2\widehat\gamma)+\mathcal E,
+\end{equation}
+where
+\begin{align}\label{fs:eq:remainder}
+ \mathcal E={}&\int_V2w|c|(1-\eta\cos\delta)\dd\nu\notag\\
+ &+\int_{V^2}D(v,u)|c(v)c(u)|
+       [1-\eta(v)\eta(u)\kappa(v,u)]\dd\nu^2\notag\\
+ &+\int_{V^2}W(v,u)s(v)s(u)[1-\kappa(v,u)]\dd\nu^2\ge0.
+\end{align}
+For completeness, the expansion before folding is
+\begin{align*}
+ H(S_{\rm aligned})={}&2\int_Vw(1-c\cos\delta)\dd\nu\\
+ &+\int_{V^2}D(v,u)[1-\kappa(v,u)c(v)c(u)]\dd\nu^2\\
+ &-\int_{V^2}W(v,u)\kappa(v,u)s(v)s(u)\dd\nu^2.
+\end{align*}
+The even folded configuration has $c$ replaced by $|c|$ and $\delta=0$. The identity
+\begin{equation}\label{fs:eq:complement}
+ 1-c(v)c(u)=\tfrac12\big(s(v)^2+s(u)^2+(c(v)-c(u))^2\big)
+\end{equation}
+then produces $2F$, including the row term $L=R/2$. Subtraction gives \eqref{fs:eq:remainder}. Identity~\eqref{fs:eq:complement} has no distinct-index premise; no atomic diagonal convention is used.
+
+For the domination needed before regrouping, put $\beta=1-c\cos\delta$. Admissibility gives $\int w\beta<\infty$. Since $|\delta|\le\pi/2$,
+\begin{gather}\label{fs:eq:majorants}
+ 1-|c|\le\beta,\qquad1-c\le2\beta,\qquad
+ 1-\cos\delta\le\beta,\qquad s^2\le2\beta,\notag\\
+ 1-\kappa\le2[(1-\cos\delta)+(1-\cos\delta')],\notag\\
+ 0\le1-\kappa cc'\le4(\beta+\beta'),\qquad
+ |\kappa ss'|\le\beta+\beta'.
+\end{gather}
+The row bounds make all the separate integrals in the expansion absolutely convergent. Also $\sin^2\widehat\gamma\le2(1-|c|)\le2\beta$, so the folded density is admissible. Thus \eqref{fs:eq:fold} is an identity of finite numbers, not a formal subtraction of divergent constants.
+
+It follows that $H(S)\ge2\min F$, attained by the canonical configurations \eqref{fs:eq:canonical}. At equality, strict density convexity fixes the folded density. In the normal case $|c|=1$; in the nonnormal case Lemma~\ref{fs:lem:interior} gives $|c|>0$ and $s>0$ almost everywhere. In both cases the local remainder forces $\eta\cos\delta=1$. Since $\cos\delta\ge0$, this gives $\eta=1$ and $\delta=0$, hence $\phi=\psi=\widehat\gamma$. In the normal case the original spin field is therefore exactly $N$. Otherwise all transverse amplitudes are positive almost everywhere, and zero alignment loss \eqref{fs:eq:align}, together with Lemmas~\ref{fs:lem:lift} and \ref{fs:lem:phase}, gives one constant phase on $\Omega$. Conversely a common rotation leaves $H$ invariant. This proves the all-spin classification and strict normal-state assertion of Theorem~\ref{fs:thm:main}.
+
+The canonical minimizer also satisfies the local torque equation almost everywhere: vary by bounded measurable rotation fields on a finite layer, differentiate using the row domination, and test the resulting integral identity on measurable subsets. This is only necessary stationarity, not a classification of all stationary solutions.
+
+\subsection{No weighted mass loss or angular microstructure}\label{fs:sec:convergence}
+Let $\rho_*$ be the unique density minimizer, including the normal case. Minimality and \eqref{fs:eq:strongconvex} imply
+\begin{equation}\label{fs:eq:gap}
+ F(\rho)-F(\rho_*)\ge\tfrac18\|\rho-\rho_*\|_{L^2(w\dd\nu)}^2.
+\end{equation}
+Indeed apply \eqref{fs:eq:strongconvex} to $(1-t)\rho_*+t\rho$, use minimality, divide by $t$ and let $t\downarrow0$. Hence every minimizing density sequence converges strongly in weighted $L^2$.
+
+Take any subsequence and an almost-everywhere convergent further subsequence. Coercivity bounds the weighted density masses, so the vectors $\sqrt{w\rho_j}$ converge weakly to $\sqrt{w\rho_*}$. Compactness gives convergence of the attractive quadratic term. Denote the other three terms of \eqref{fs:eq:F} by $A_j,B_j,C_j\ge0$. Fatou gives a lower limit bound for each term. Energy and quadratic convergence give
+\[
+ A_j+B_j+C_j\longrightarrow A_*+B_*+C_*.
+\]
+Thus each nonnegative term converges separately, in particular
+$\int wg(\rho_j)\to\int wg(\rho_*)$.
+Scheff\'e's lemma for the measure $w\dd\nu$ yields weighted $L^1$ convergence of $g(\rho_j)$. Since $\rho=2g-g^2$ and this map is $2$-Lipschitz on $[0,1]$, the densities converge in weighted $L^1$ as well. The subsequence argument gives convergence of the entire sequence. This proves the remaining conclusion of Theorem~\ref{fs:thm:main}. It concerns minimizing density sequences, not arbitrary stationary mesh solutions.
+
+\subsection{Why row bounds alone are insufficient}\label{fs:sec:obstruction}
+Partition $[0,1]$ into intervals $I_j$ of masses $p_j=2^{-j}$, $j\ge1$, and let
+\begin{equation}
+ K(x,y)=\sum_{j\ge1}\frac{\one_{I_j}(x)\one_{I_j}(y)}{p_j},
+ \qquad K_\epsilon=K+\epsilon,\quad\epsilon>0.
+\end{equation}
+Each row of $K_\epsilon$ integrates to $1+\epsilon$ and its support is everywhere positive. But $K$ is the orthogonal projection onto the infinite-dimensional space of block-constant functions. On its infinite-dimensional mean-zero subspace, the constant-kernel perturbation vanishes and $K_\epsilon$ is the identity. Therefore it is noncompact. Its squared kernel integral diverges, since each diagonal block contributes one.
+
+Take $\lambda_k=K_\epsilon/(1+k)^2$. Assumptions (A1), (A2) and (A4) hold, but the $n=m=0$ compression of $M_W$ is $(5/4)K_\epsilon$ and is noncompact. Thus a frequency tail bound and irreducibility do not replace angular compactness. This is a counterexample to that compactness inference, not a counterexample to thermodynamic uniqueness under row bounds alone.
+
+Irreducibility is also substantive. Split $X$ into two halves and set $q=2g$ on each same-half square and zero across halves. For $\lambda_k=q/(1+k)^2$ with $g>4$, each component has a one-layer trial proportional to $1-g/4<0$ and hence is superconducting by the component theorem. Independent rotations give two phases. A single common orbit cannot be concluded after deleting connectivity.
