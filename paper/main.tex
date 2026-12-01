@@ -36,8 +36,30 @@
 \newenvironment{overviewpanel}[1]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{#1}\centering
 }{\end{minipage}\par\medskip}
+% Keep citations sorted, but print each number rather than a range.
+\AtBeginDocument{\let\NAT@cmprs\z@}
 \makeatother
-\newcommand{\resultcolumns}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+% Typeset canonical dash runs as hyphens without editing the stored statements.
+\ExplSyntaxOn
+\NewDocumentCommand{\PlainDashes}{+m}{
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \regex_replace_all:nnN {\x{2D}{2,3}} {-} \l_tmpa_tl
+  \tl_use:N \l_tmpa_tl
+}
+\NewDocumentEnvironment{plaindashes}{+b}{\PlainDashes{#1}}{}
+\NewDocumentCommand{\PlainBibDashes}{}{
+  \cs_set_eq:NN \originalbibinfo \bibinfo
+  \RenewDocumentCommand{\bibinfo}{m m}{
+    \str_case:nnF {##1} {
+      {title}{\originalbibinfo{##1}{\PlainDashes{##2}}}
+      {booktitle}{\originalbibinfo{##1}{\PlainDashes{##2}}}
+      {pages}{\originalbibinfo{##1}{\PlainDashes{##2}}}
+    }{\originalbibinfo{##1}{##2}}
+  }
+}
+\AddToHook{env/thebibliography/begin}{\PlainBibDashes}
+\ExplSyntaxOff
+\newcommand{\resultcolumns}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
@@ -67,7 +89,10 @@ For the folding schematic, $\phi$ and $\psi$ are mirror-pair polar angles, $\gam
 
 The theorem extends to an infinite frequency chain when the positive-lag couplings are summable. A separate result treats a non-atomic Fermi surface under measurable kernel, compactness and irreducibility hypotheses; it also controls minimizing density sequences in weighted $L^2$ and $L^1$. Table~\ref{tab:overview} states the conditions and status for each conclusion. The linear and thermodynamic instability sets agree under the additional diagonal-kernel condition in Corollary~\ref{cor:tc}; this does not establish a single transition temperature.
 
+In the band models, $p$ counts bands, $N_a$ weights band $a$ by its density of states, $T$ is the temperature, and $\lambda_{ab}(k)$ couples bands $a,b$ at frequency lag $k$. The window $X_M$ keeps $M$ positive frequencies per band and their negative mirrors; $V_M$ is its positive half and $V$ is the positive half of the infinite chain. The boundary field $\tau$ is zero at the hard cutoff, which drops interactions with exterior spins. A frozen exterior pins those spins in the normal state and retains their field in the window.
+
 For the three-band certificate, $\gamma_{++}$ labels the all-positive common-phase root and $\gamma_\pi$ the root with relative phase $\pi$. The plotted gap $\Delta\mathcal H$ is the spin energy at $\gamma_\pi$ minus that at $\gamma_{++}$. Figure~\ref{fig:branch-gap} shows its certified lower bounds for the hard-cutoff and frozen-exterior boundaries. The interval certificate compares these two specified stationary branches; it is computed from the stated model parameters, not measured, and neither classifies all stationary branches nor explains earlier reported branch orderings.
+In this example $g$ is the reference coupling scale, $g_{ab}$ are the band couplings, $\omega_E$ is the Einstein phonon energy, and $T$ is given in energy units. The common density of states $N_F$ is absorbed into $\lambda_{ab}$, so the remaining band weights are $N_a=1$. The Coulomb pseudopotential is $\mu^*=0$. The angle energy is $K$, half the spin energy for an even planar profile; $\nabla K$ is its gradient.
 
 The results are at fixed temperature. They do not establish solver convergence, classify all stationary states, or justify the Migdal-Eliashberg approximation at arbitrary coupling. Repulsive interband interactions and positive Coulomb pseudopotential are outside the model.
 \begin{overviewpanel}{figure}
@@ -76,8 +101,10 @@ The results are at fixed temperature. They do not establish solver convergence, 
 \label{fig:branch-gap}
 \end{overviewpanel}
 
+For the infinite problems, $\mathcal A$ denotes the all-spin space of configurations with finite frequency-weighted deviation from the normal state. On the Fermi surface, $\mu$ is the angular probability measure, $\mu(E)$ the measure of a cut set $E$, and $\lambda_k$ the angular coupling at lag $k$. There, $V$ indexes angles and positive frequencies, $\nu$ is $\mu$ times counting measure, $w(x,n)=2n+1$ weights frequency index $n$ at angle $x$, and $\rho_*$ denotes the minimizing squared transverse density in the superconducting regime. In the conventional gap equation $Z_x$ is the mass-renormalization factor at site $x$, and $Z>0$ means it is positive at every site.
+
 \begin{overviewpanel}{table}
-\caption{Results at a glance. The stationary profiles in the first two theorems are restricted to even planar configurations with polar angles in $[0,\pi/2]$. The certificate concerns two specified roots, not all stationary branches.}
+\caption{Results at a glance. Energies are relative to the normal state.}
 \label{tab:overview}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
@@ -86,10 +113,10 @@ The results are at fixed temperature. They do not establish solver convergence, 
 \toprule
 Result & Conditions & Status & Where \\
 \midrule
-Finite window: the normal state alone minimizes for $r\le1$; otherwise there is one superconducting phase orbit. Among even planar profiles with angles in $[0,\pi/2]$, only the normal state and, for $r>1$, that superconducting profile are stationary. & $p\ge1$, $N_a>0$, $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, $r$ on $V_M$. (H1) to (H4): nonnegative, density-weighted reciprocal kernels; diagonal lags $k\ge1$ and off-diagonal lags $k\ge0$ are each non-increasing and either all positive or all zero for each pair. The active band graph is connected, with $\lambda_{11}\not\equiv0$ if $p=1$. & proved & Theorem~\ref{thm:window} \\
-The linear and thermodynamic instability sets coincide. A superconducting minimum has a common phase and no frequency sign changes, odd-frequency component or spin flips. & Same finite-window hypotheses. Linear equivalence also uses $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for every band. The conventional gap and free-energy statements use finite $\lambda_{aa}(0)$, $r>1$, and positive $Z$ for the comparison solutions. & proved & Corollaries~\ref{cor:tc}, \ref{cor:noTRSB} \\
-Full-spin second variation is nonnegative exactly when $r\le1$; otherwise a real even-frequency direction lowers the energy to second order. & Same finite-window hypotheses, with transverse perturbations $\xi_x\in\RR^2$, $|\xi_x|<1$. & proved & Proposition~\ref{prop:secvar} \\
-Infinite chain: the same minimum and first-quadrant even-planar stationary classification. & Same $p,N_a,T$ and (H1) to (H4); (H5) requires $\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for each pair. No exterior field; weighted admissible space $\Ac$. The ratio $r$ is taken over nonzero real vectors of finite support on $V$. & proved & Theorem~\ref{thm:infinite-proved} \\
+Finite window, all unit spins on $X_M$: for $r\le1$, only the normal state minimizes; all others have positive energy. For $r>1$, strictly interior first-quadrant angles give one phase orbit with negative energy, strictly below all others. In the even planar sector $[0,\pi/2]$ only, the stationary profiles are normal and, for $r>1$, that superconducting profile. & $p\ge1$, $N_a>0$, $T>0$, $M\ge1$, mirror-symmetric $\tau\ge0$, $r$ on $V_M$. (H1) to (H4): nonnegative, density-weighted reciprocal kernels; diagonal lags $k\ge1$ and off-diagonal lags $k\ge0$ are each non-increasing and either all positive or all zero for each pair. The active band graph is connected, with $\lambda_{11}\not\equiv0$ if $p=1$. & proved & Theorem~\ref{thm:window} \\
+Linear and thermodynamic instability sets coincide, without assuming one transition. The superconducting minimum solves the conventional gap equation with $Z_x>0$ and a common phase, no interband or frequency sign changes, no odd-frequency component and no spin flips. Solutions with any excluded feature have strictly higher Bardeen-Stephen free energy if their $Z>0$. & Same finite-window hypotheses. Linear equivalence also uses $\lambda_{aa}(0)\ge\lambda_{aa}(1)$ for all bands. The superconducting-minimum and energy-ordering results use finite $\lambda_{aa}(0)$ for all bands and $r>1$; positive $Z$ is assumed only for comparison solutions. & proved & Corollaries~\ref{cor:tc}, \ref{cor:noTRSB} \\
+The full-spin second variation at the normal state is nonnegative exactly when $r\le1$; otherwise a real even-frequency direction lowers the energy to second order. & Same finite-window hypotheses, with transverse perturbations $\xi_x\in\RR^2$, $|\xi_x|<1$. & proved & Proposition~\ref{prop:secvar} \\
+Infinite chain, all admissible spins in $\Ac$: for $r\le1$, only normal minimizes; every other state has positive energy. For $r>1$, strictly interior first-quadrant angles give one phase orbit with negative energy, strictly below all others. In the admissible even planar sector $[0,\pi/2]$ only, the stationary profiles are normal and, for $r>1$, that superconducting profile. No claim of a single critical temperature or of thermal reentrance. & Same $p,N_a,T$ and (H1) to (H4); (H5) requires $\sum_{k\ge1}\lambda_{ab}(k)<\infty$ for each pair. No exterior field; $r$ over nonzero finitely supported real vectors on $V$. & proved & Theorem~\ref{thm:infinite-proved} \\
 \bottomrule
 \endtabular
 \end{overviewpanel}
@@ -103,13 +130,15 @@ Infinite chain: the same minimum and first-quadrant even-planar stationary class
 \toprule
 Result & Conditions & Status & Where \\
 \midrule
-Fermi surface: the normal state alone minimizes for $r\le1$; otherwise there is one superconducting phase orbit. Minimizing density sequences converge in weighted $L^2$ and $L^1$. & Standard non-atomic probability space; $T>0$; measurable nonnegative, finite-a.e., reciprocal, lag-decreasing kernels. The integrated $\lambda_0+2\sum_{k\ge1}\lambda_k$ rows are uniformly bounded; every lag operator is compact. The common positive support modulo product-null sets has positive $\lambda_1$ integral across each cut with $0<\mu(E)<1$. Weighted admissible space $\Ad$; $r$ on real $L^2(w\dd\nu)$. & proved & Theorem~\ref{fs:thm:main} \\
-Three-band minima are normal or share one phase, excluding time-reversal breaking and a nontrivial real $(\pi,\pi)$ phase pattern. & Einstein phonon $\omega_E$, equal densities of states $N_F$, $g_{ab}=g_{ba}\ne0$; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$, $\varpi=\omega_E/(2\pi T)$. (H1) to (H4); hard cutoff or finite window with pinned normal exterior. & proved & Corollary~\ref{cor:aase} \\
+Fermi surface: energy converges absolutely and attains its minimum on the all-spin space $\Ad$. For $r\le1$, only normal minimizes; every other state has positive energy. For $r>1$, one phase orbit at negative energy has a strictly interior, a.e. unique density with $\int_V w\rho_*\dd\nu<\infty$. Every minimizing density sequence converges to it in weighted $L^2$ and $L^1$. & Standard non-atomic probability space; $T>0$; measurable, nonnegative, finite-a.e., reciprocal, lag-decreasing kernels. The integrated $\lambda_0+2\sum_{k\ge1}\lambda_k$ rows are uniformly bounded; every lag operator is compact. Positive support is identical for all lags modulo product-null sets; the $\lambda_1$ integral across each measurable cut with $0<\mu(E)<1$ is positive. The ratio $r$ is on real $L^2(w\dd\nu)$. & proved & Theorem~\ref{fs:thm:main} \\
+Three-band global minima are normal or share one phase, excluding time-reversal breaking and a nontrivial real $(\pi,\pi)$ phase pattern. This neither excludes other stationary branches nor explains the published energy ordering. & Einstein phonon $\omega_E$, equal densities of states $N_F$, $g_{ab}=g_{ba}\ne0$; $\lambda_{ab}(k)=\lambda^0_{ab}\varpi^2/(\varpi^2+k^2)$, $\lambda^0_{ab}=2N_Fg_{ab}^2/\omega_E$, $\varpi=\omega_E/(2\pi T)$. (H1) to (H4); hard cutoff or finite window with pinned normal exterior. & proved & Corollary~\ref{cor:aase} \\
 Agreement with the functional-integral free energy of Aase et al. is not established here. & At conventional positive-$Z$ solutions, the Bardeen-Stephen expression equals twice the spin energy; the functional-integral expression is not used. & open & Remark~\ref{rem:aasefree} \\
-One root per box, without spin flips. The all-positive root minimizes; the other is positive in band 1 and negative in bands 2 and 3. The gap exceeds $3.66704\times10^{-6}$ (frozen) and $3.67139\times10^{-6}$ (hard). & $g=85$\,meV; coupling ratios $(g_{11},g_{22},g_{33},g_{12},g_{13},g_{23})/g$ equal $(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ per band, $M=175$ (cutoff $1100$\,meV), $N_a=1$ (common $N_F$ absorbed into $\lambda$), $\mu^*=0$. Both boundaries. Boxes in $(-\pi/2,\pi/2)^{V_M}$, max-norm radius $\le8.8\times10^{-13}$. & certified & Proposition~\ref{prop:cert} \\
+Exactly one zero of $\nabla K$ per stated even-planar box, without spin flips. The all-positive root minimizes; the other is positive in band 1 and negative in bands 2 and 3. The gap exceeds $3.66704\times10^{-6}$ (frozen) and $3.67139\times10^{-6}$ (hard). & $g=85$\,meV; coupling ratios $(g_{11},g_{22},g_{33},g_{12},g_{13},g_{23})/g$ equal $(0.8,1.4,0.005,10^{-4},0.003,0.003)$; $\omega_E=20$\,meV, $T=1$\,meV, $N_F=0.005$\,meV$^{-1}$ per band, $M=175$ (cutoff $1100$\,meV), $N_a=1$ (common $N_F$ absorbed into $\lambda$), $\mu^*=0$. Both boundaries. Boxes in $(-\pi/2,\pi/2)^{V_M}$, max-norm radius $\le8.8\times10^{-13}$. & certified & Proposition~\ref{prop:cert} \\
 \bottomrule
 \endtabular
 \end{overviewpanel}
+
+The first two theorems locate the minimum and determine its energy sign. The three-band certificate instead orders the energies of two specified roots; it does not enumerate all stationary branches.
 
 \section{Introduction}\label{sec:intro}
 Multiband and anisotropic Eliashberg equations describe momentum-dependent gaps through coupled pairing and mass-renormalization equations~\cite{Eliashberg1960,Carbotte1990,Marsiglio2020,MG2013}. In practice the gap is obtained from the leading linear instability or by iterating the equations to convergence, and neither procedure tells us whether the state so obtained is the only thermodynamic one. Here we prove that, under explicit hypotheses on an attractive kernel, the Eliashberg spin functional~\cite{YuzbashyanAltshuler2022SpinChain,KAY2025I,KAY2025II,KAY2025III} has only one thermodynamic state up to its overall superconducting phase. We treat finitely many bands and, in a separate theorem, a genuinely non-atomic Fermi surface.
@@ -162,9 +191,10 @@ Corollary~\ref{cor:tc} links $r>1$ with the usual linearized instability under a
 \subsection{Finitely many bands, infinite frequencies}
 On the infinite chain, $V$ consists of all positive frequencies in the $p$ bands. The energy $\Hc$ has no exterior field. The admissible set $\Ac$ consists of spins with finite frequency-weighted deviation from $\Nc$, as specified in Appendix~\ref{sec:discrete-setting}. Hypothesis (H5) requires each band pair's positive-lag couplings to be summable. Neither finite-window bridge in Corollaries~\ref{cor:tc} and~\ref{cor:noTRSB} is asserted on the infinite chain.
 
+\begin{plaindashes}
 \begin{theorem}[Infinite-window thermodynamic uniqueness]
 \label{thm:infinite-proved}
-Assume \textup{(H1)} to \textup{(H5)}. Define $r$ by the supremum in
+Assume \textup{(H1)}--\textup{(H5)}. Define $r$ by the supremum in
 \eqref{eq:Q} over nonzero finitely supported real vectors on $V$.
 \begin{enumerate}
 \item If $r\le1$, the normal state is the unique global minimizer of
@@ -180,6 +210,7 @@ normal state and, when $r>1$, $S[\gamma^*]$.
 This does not classify stationary points outside the first quadrant and
 makes no assertion about a single critical temperature or thermal reentrance.
 \end{theorem}
+\end{plaindashes}
 
 Proof in Appendix~\ref{sec:infinite-proof}.
 \subsection{Non-atomic Fermi surface}\label{fs:sec:setting}
@@ -187,8 +218,9 @@ Let $X$ be the angular space, with a standard non-atomic probability measure $\m
 
 Here $V=X\times\mathbb N_0$ indexes angles and positive frequencies, $\nu$ is $\mu$ times counting measure, and $w(x,n)=2n+1$ is the frequency weight. The energy $H$ is measured from the normal state $N$ on the admissible space $\Ad$ in Eq.~\eqref{fs:eq:admissible}. The real weighted space $L^2(w\dd\nu)$ defines $r$ in Eq.~\eqref{fs:eq:Q}; $F$ is the density energy in Eq.~\eqref{fs:eq:F}.
 
+\begin{plaindashes}
 \begin{theorem}\label{fs:thm:main}
-Under (A1) to (A4), the functional $H$ is absolutely convergent on $\Ad$ and attains its global minimum.
+Under (A1)--(A4), the functional $H$ is absolutely convergent on $\Ad$ and attains its global minimum.
 \begin{enumerate}
 \item If $r\le1$, $N$ is the unique minimizer and $H(S)>0$ for every $S\ne N$.
 \item If $r>1$, there is a unique measurable density $\rho_*:V\to(0,1)$ almost everywhere with $\int_Vw\rho_*\dd\nu<\infty$ such that all minimizers are
@@ -200,6 +232,7 @@ where the density on both lines is evaluated at $(x,n)$ and $\chi$ is one consta
 \item Every minimizing sequence of the density functional \eqref{fs:eq:F} converges to its unique minimizer in both $L^2(w\dd\nu)$ and $L^1(w\dd\nu)$.
 \end{enumerate}
 \end{theorem}
+\end{plaindashes}
 
 Proof in Appendix~\ref{fs:sec:compact}.
 The criterion includes $r=1$: there is no nonzero density of zero minimum energy at the quadratic stability threshold. The theorem is at fixed temperature and says nothing about a single crossing as temperature changes.
