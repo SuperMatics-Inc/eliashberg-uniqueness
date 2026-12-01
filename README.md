@@ -1,7 +1,7 @@
 # Supplement to Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion
 Research record: [Global uniqueness of the superconducting state in multiband and anisotropic Eliashberg models without Coulomb repulsion](https://supermatics.io/research/eliashberg-uniqueness).
 
-[Read the revised manuscript (PDF)](paper/main.pdf): 28 pages, 388,323 bytes. SHA-256: `01da10f6d6a642c869534c2670fe84c09f7457cf2a7fa9c00d42f7db9085860b`. See [BUILD.md](BUILD.md) to reproduce it.
+[Read the revised manuscript (PDF)](paper/main.pdf): 28 pages, 388,312 bytes. SHA-256: `d22840067e95220d7b4be4e20793700f4cb85f97d5688874fbd163b71332e78f`. See [BUILD.md](BUILD.md) to reproduce it.
 
 ## Overview
 

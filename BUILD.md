@@ -1,9 +1,9 @@
 # Rebuild the readable manuscript
 
-[Repository PDF](paper/main.pdf): **28 pages**, **388,323 bytes**. SHA-256:
+[Repository PDF](paper/main.pdf): **28 pages**, **388,312 bytes**. SHA-256:
 
 ```text
-01da10f6d6a642c869534c2670fe84c09f7457cf2a7fa9c00d42f7db9085860b
+d22840067e95220d7b4be4e20793700f4cb85f97d5688874fbd163b71332e78f
 ```
 
 The archived Zenodo preprint remains unchanged (24 pages). The repository PDF is not a new Zenodo version. See [CHANGES-READABLE.md](CHANGES-READABLE.md) for the baseline and statement audit.
